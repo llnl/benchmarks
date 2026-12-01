@@ -1,4 +1,4 @@
-nzx,nzy,nzz,Size,Node Memory (GB)
+nzx,nzy,nzz,Total Problem Size,Node Memory (GB)
 80,80,40,256000,19.32
 90,90,45,364500,27.52
 100,100,50,500000,37.76
