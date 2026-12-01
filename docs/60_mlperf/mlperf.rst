@@ -109,8 +109,11 @@ The figure of merit (FOM) is the MLPerf Training score: the wall-clock time, in 
 to train the model to the quality target. Lower is better. Scoring follows the MLPerf
 Training v6.0 rules:
 
-* Each benchmark result needs at least three runs. With three runs, the score is the
-  median run time (the olympic mean of three runs).
+* Each benchmark result needs at least three independent runs. The scoring run set is
+  aggregated using the Olympic mean: drop the fastest and slowest results, then take
+  the mean of the remaining times. With three runs, this is the median run time.
+  Additional runs must follow the v6.0 rules for scoring-set selection and failed runs;
+  taking the median of all collected runs is not the general scoring rule.
 * Convergence is compared with the reference convergence points (RCPs) for the global
   batch size used. A result that converges faster than the RCP mean, but within the
   allowed statistical range, has its score normalized to the RCP mean. A result that
@@ -291,10 +294,14 @@ A run is valid if:
 **************
 
 The model state is large compared with accelerator memory, so memory capacity sets the
-minimum size of a model replica. At about 16 to 18 bytes per parameter for BF16 weights,
-FP32 gradients, FP32 master weights, and AdamW moments, the weights and optimizer state
-take about 6.5 to 7.3 TB before activations. This is an estimate, not a measurement. A
-distributed optimizer can also shard the optimizer state across data-parallel replicas.
+minimum size of a model replica. BF16 weights (2 bytes), FP32 gradients (4 bytes), FP32
+master weights (4 bytes), and two FP32 AdamW moments (8 bytes) total 18 bytes per
+parameter, or about 7.3 TB for 405 billion parameters. Using BF16 gradients instead
+reduces this layout to 16 bytes per parameter, or about 6.5 TB. These are unsharded
+model-state estimates in decimal TB, not measured peak memory; activations, temporary
+buffers, and allocator reserve require additional capacity. A distributed optimizer
+can shard optimizer state across data-parallel replicas. Actual memory use depends on
+the implementation's tensor storage and sharding groups.
 Activation memory grows with the sequence length (8,192) and the micro-batch size, and
 is reduced by context parallelism and activation recomputation.
 
@@ -387,8 +394,9 @@ checkpoint, took 8.5 to 8.7 minutes per run and is not part of the score.
 *************************
 
 Project the MLPerf Training score (time to train, in minutes) of Llama 3.1 405B on the
-proposed system, following the closed-division rules. Report the score as the median of
-at least three runs.
+proposed system, following the closed-division rules. Report the score from at least
+three independent runs using the v6.0 run-set selection, Olympic-mean aggregation, and
+RCP normalization rules described in `Figure of Merit`_.
 
 .. _mlperf-required-parameters:
 
