@@ -27,7 +27,7 @@ The main advantages of using Kripke for this exploration is that it's light-weig
 Problems
 ========
 
-The problem of interest for Kripke will be run with 48 energy groups, 80 angles, 80 direction-sets, and a range of zones that are TBD. The problem will be run with a GDZ loop ordering, which means the kernels will run the dimensions of the problem in the following order from the outer-most to the inner-most loop: energy groups, directions (angles), and zones.
+The problem of interest for Kripke will be run with 48 energy groups, 80 angles, 80 direction-sets, and the number of zones can be varied as described in :ref:`kripke-projection`. The problem will be run with a GDZ loop ordering, which means the kernels will run the dimensions of the problem in the following order from the outer-most to the inner-most loop: energy groups, directions (angles), and zones.
 
 Figure of Merit
 ===============
@@ -299,6 +299,8 @@ Timings were captured using Caliper and are presented below.
 .. image:: plots/kripke_caliper_weak_rocm.png
    :align: center
 
+.. _kripke-projection:
+
 Performance Projection
 ======================
 
@@ -310,7 +312,7 @@ problem dimensions (``nzx``, ``nzy``, and ``nzz``) and the corresponding
 processor decomposition (``px``, ``py``, and ``pz``) to match the size of the
 SU. All other configuration options, including the number of groups, angles,
 and directions, must remain unchanged. Select the spatial problem size so that
-Kripke uses all available memory on each node of the SU, or as much as possible
+Kripke uses all available GPU memory on each node of the SU, or as much as possible
 while completing the full benchmark run successfully.
 
 Use the El Capitan results in :ref:`kripke-memory-usage` to select a problem
