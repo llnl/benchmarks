@@ -27,7 +27,7 @@ The main advantages of using Kripke for this exploration is that it's light-weig
 Problems
 ========
 
-The problem of interest for Kripke will be run with 48 energy groups, 80 angles, and the number of zones can be varied as described in :ref:`kripke-projection`. The problem will be run with a GDZ loop ordering, which means the kernels will run the dimensions of the problem in the following order from the outer-most to the inner-most loop: energy groups, directions (angles), and zones.
+The problem of interest for Kripke will be run with 48 energy groups, 80 angles, 80 direction-sets, and the number of zones can be varied as described in :ref:`kripke-projection`. The problem will be run with a GDZ loop ordering, which means the kernels will run the dimensions of the problem in the following order from the outer-most to the inner-most loop: energy groups, directions (angles), and zones.
 
 Figure of Merit
 ===============
@@ -163,7 +163,7 @@ Run Kripke with the desired problem parameters as follows:
 
 .. code-block:: bash
 
-        kripke.exe --layout GDZ --groups 48 --quad 80 --zones 200,200,100 --procs 2,2,1 --dev_pool_size 64
+        kripke.exe --layout GDZ --groups 48 --quad 80 --dset 80 --zones 200,200,100 --procs 2,2,1 --dev_pool_size 64
 
 Scale the problem by modifying ``--zones <nzx,nzy,nzz>`` and ``--procs <px,py,pz>``.
 
@@ -172,6 +172,8 @@ Validation
 ==========
 
 At the end of each iteration in Kripke, a particle count is produced, along with an associated change in particle count. See the example Kripke output:
+
+.. code-block:: bash
 
         Steady State Solve
 
@@ -239,6 +241,47 @@ node running four ranks (px=2, py=2, pz=1).
 
 Baseline on El Capitan
 ======================
+
+Throughput Scaling
+------------------
+
+Throughput performance of Kripke on a single node of El Capitan (AMD Epyc + AMD MI300A) running four ranks (px=2, py=2, pz=1) is provided within the following table and figure.
+
+.. _kripke-table-elcap-throughput-scaling:
+.. csv-table:: Kripke Throughput Scaling on El Capitan
+   :header-rows: 1
+   :align: center
+   :file: data/kripke_throughput_rocm.csv
+
+.. image:: plots/kripke_throughput_rocm.png
+   :align: center
+
+Timings were captured using Caliper and are presented below.
+
+.. image:: plots/kripke_caliper_rocm_throughput.png
+   :align: center
+
+Results on NVIDIA H100
+~~~~~~~~~~~~~~~~~~~~~~
+
+Throughput performance of Kripke on a single node - 4 GPUs - of Intel(R) Xeon(R) + NVIDIA H100 (px=2, py=2, pz=1) is provided within the following table and figure.
+
+.. csv-table::
+   :header-rows: 1
+   :align: center
+   :file: data/kripke_throughput_cuda.csv
+
+.. image:: plots/kripke_throughput_cuda.png
+   :align: center
+
+Timings were captured using Caliper and are presented below.
+
+.. image:: plots/kripke_caliper_cuda_throughput.png
+   :align: center
+
+
+Weak Scaling
+------------
 
 Weak scaling performance of Kripke on El Capitan (AMD Epyc + AMD MI300A) is provided as follows.
 
