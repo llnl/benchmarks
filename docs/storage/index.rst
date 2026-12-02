@@ -15,15 +15,41 @@
 Benchmark Overview
 ******************
 
-.. toctree::
-   :maxdepth: 1
+.. list-table::
 
-   ../80_io500/io500
-   ../81_mlpstor/mlpstor
-   
+ * - **Benchmark**
+   - **Description**
+   - **Language**
+   - **Parallelism**
+   - **Libraries**
+ * - IO500
+   - | IO500-SC26
+     | Benchmark using *IOR*, *MDTest* &
+     | *pfind* to evaluate storage bandwidth
+     | and metadata performance
+   - C
+   - MPI
+   - Included
+ * - MLPerf Storage
+   - | MLPerf Storage v3.0 training & checkpointing
+     | Test ability of storage to keep
+     | accelerators utilized
+   - Python
+   - Serial, MPI
+   - Included
 
-.. Indices and tables
-   ==================
-..   * :ref:`genindex`
-..   * :ref:`modindex`
-..   * :ref:`search`
+.. _StorageRunRules:
+
+
+Run Rules Synopsis
+==================
+
+Source code modification categories:
+
+1. Baseline: “out-of-the-box” performance
+
+  * Code modifications not permitted.
+  * Compiler options can be modified .
+  * Tests must successfully run to completion.
+  * Storage platform must be configured in a manner safe and practicable for a *Production-level* environment.
+
