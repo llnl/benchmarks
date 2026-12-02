@@ -264,7 +264,7 @@ Timings were captured using Caliper and are presented below.
 Results on NVIDIA H100
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Throughput performance of Branson on a single node - 4 GPUs - of Intel(R) Xeon(R) + NVIDIA H100 is provided within the following table and figure.
+Throughput performance of Kripke on a single node - 4 GPUs - of Intel(R) Xeon(R) + NVIDIA H100 is provided within the following table and figure.
 
 .. csv-table::
    :header-rows: 1
