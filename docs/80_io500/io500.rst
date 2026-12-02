@@ -1,7 +1,3 @@
-.. raw:: html
-
-   <div class="draft-watermark" aria-hidden="true">DRAFT</div>
-
 #####
 IO500
 #####
