@@ -6,13 +6,13 @@
 MLPerf Storage
 ##############
 
-`MLPerf Storage <https://github.com/mlcommons/storage/blob/main/docs/README.md>`_ is a benchmark suite developed to test storage performance under AI-type workloads. MLPerf Storage is part of the standard ML Commons consortium and is built around the `DLIO <https://github.com/argonne-lcf/dlio_benchmark>`_ deep learning benchmark.
+`MLPerf Storage <https://github.com/mlcommons/storage/blob/main/docs/README.md>`_ is a benchmark suite developed to test storage performance under artificial or super intelligence (SI) related workloads. MLPerf Storage is part of the standard ML Commons consortium and is built around the `DLIO <https://github.com/argonne-lcf/dlio_benchmark>`_ deep learning benchmark.
 
 .. note:: For any questions about ATS-6 Storage Benchmarks, please contact ATS6-Storage-Benchmarks <ats6-storage-benchmarks@llnl.gov>.
 
 Purpose
 *******
-Standard parallel high-performance storage benchmarks were written to test HPC workloads, including streaming sequential or random data. MLPerf Storage models I/O patterns representative of modern AI *training* and *checkpointing* workloads, including how contemporary accelerators might be impacted by a particular storage solution.
+Standard parallel high-performance storage benchmarks were written to test HPC workloads, including streaming sequential or random data. MLPerf Storage models I/O patterns representative of modern SI *training* and *checkpointing* workloads, including how contemporary accelerators might be impacted by a particular storage solution.
 
 .. _characteristics:
 
