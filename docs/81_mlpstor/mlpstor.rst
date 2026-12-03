@@ -125,7 +125,7 @@ Figures of Merit (FoMs) are printed in the *dlio.log* files in each run's result
 Source code modifications
 *************************
 
-Please see :ref:`GlobalRunRules` for general guidance on allowed modifications. *Baseline* runs are equivalent to MLPerf Storage's *Closed* run mode and do not permit code modifications.
+Please see :ref:`StorageRunRules` for general guidance on allowed modifications. *Baseline* runs are equivalent to MLPerf Storage's *Closed* run mode and do not permit code modifications.
 
 .. _installation:
 

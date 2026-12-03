@@ -28,7 +28,7 @@ IO500 consists of three underlying applications, run in multiple configurations.
 
 * Find: Scan fileset and search for data pattern
 
-  * The specific find executable is configurable.
+  * ATS-6 submissions will use the default *pfind* utility included in the IO500 release and will output the list of files.
 
 
 Further detail on the tests is provided below, as described on the IO500 project page at `<https://io500.org/about>`_:
@@ -74,6 +74,8 @@ FIND
 ====
 
 * **find-easy**: Scans the full set of files created by all of the \*-write phases, and look for files created after the mdtest-easy-write phase with a file size of 3901 bytes and a filename containing the string '01' somewhere within it. Reports the total number of such files found.
+    * ATS-6 benchmark submissions will use the default *pfind* utility provided in the IO500 release.
+    * *pfind* should output a list of files; do not use the *-C* option to ignore the file list.
 
 Figure of Merit
 ===============
@@ -97,24 +99,26 @@ Each complete IO500 run will produce a *SCORE* for each of the bandwidth and met
 
     Score_{Overall} = \sqrt{Score_{BW} \times Score_{MD}}
 
-Source code modifications
-*************************
+Source code and config file modifications
+*****************************************
 
-Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
+Please see :ref:`StorageRunRules` for general guidance on allowed modifications.
 
 
 Building
 ********
 
-Full instructions for downloading and building the IO500 code are available from the `IO500 GitHub repository <https://github.com/IO500/io500/>`_. The IO500 code base includes all the intrinsic benchmarks to run the full suite, but requires a working MPI installation.
+Submissions must use the `SC26 release of IO500 <https://github.com/IO500/io500/releases/tag/io500-sc26>`_. Full instructions for downloading and building the IO500 code are available from the `IO500 GitHub repository <https://github.com/IO500/io500/>`_. The IO500 code base includes all the intrinsic benchmarks to run the full suite, but requires a working MPI installation.
 
 Basic instructions are:
 
 .. code-block:: bash
 
-    git clone https://github.com/IO500/io500.git
-    cd io500
-    ./prepare.sh
+    $ git clone https://github.com/IO500/io500.git
+    $ cd io500
+    $ git checkout io500-sc26
+    # Edit prepare.sh to update compiler flags as needed
+    $ ./prepare.sh
 
 ..
 
@@ -126,14 +130,19 @@ Full instructions for running IO500 are available at `<https://io500.org/benchma
 The basic steps to run a full IO500 test are:
 
 #. Edit the `io500.sh` script to provide correct information about your MPI and run environment.
-#. Create an `.ini` configuration file with all the tests: `./io500 --list > myconfig.ini`
-#. Edit the *datadir* parameter to update where to run the test, along with any other desired parameters.
+#. Create an `.ini` configuration file with all the tests: `./io500 --list-mandatory > myconfig.ini`
+#. Edit the *datadir* parameter to update where to run the test, along with any other desired parameters. **Only changes to *Global* section are permitted.**
+#. Ensure the mandatory run parameters are set:
+
+    * api = POSIX
+    * stonewall-time = 300 # Or greater
+
 #. Run `io500.sh myconfig.ini` via commandline or batch file
 
 .. code-block:: bash
 
     # Example with 32 processes on 10 nodes
-    srun -N 10 -n 320 ./io500 ./myconfig.ini
+    $ srun -N 10 -n 320 ./io500 ./myconfig.ini
 
 ..
 

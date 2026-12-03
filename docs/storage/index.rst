@@ -29,27 +29,34 @@ Benchmark Overview
      | and metadata performance
    - C
    - MPI
-   - Included
+   - MPI
  * - MLPerf Storage
    - | MLPerf Storage v3.0 training & checkpointing
      | Test ability of storage to keep
      | accelerators utilized
    - Python
    - Serial, MPI
-   - Included
+   - MPI
 
 .. _StorageRunRules:
 
 
-Run Rules Synopsis
+Build/Run Rules Synopsis
 ==================
 
-Source code modification categories:
+1. IOZone: “out-of-the-box” performance
 
-1. Baseline: “out-of-the-box” performance
-
+  * Submissions must adhere to a fully-reprocible, `Production List <https://io500.org/the-lists#production-list>`_ submission. Hardware that is pending commercial availability is permitted.
   * Code modifications not permitted.
-  * Compiler options can be modified .
+  * Compiler options can be modified.
+  * Only *Global* settings are permitted in the .ini run file.
+  * Storage platform must be configured in a manner safe and practicable for a *Production-level* environment.
+  * Tests must successfully run to completion and pass validation, including with sufficient *stonewalling* duration.
+
+2. MLPerf Storage: “out-of-the-box” performance
+
+  * Use prebuilt *mlperf* binary.
+  * Follow instructions for *Closed* run; code modifications are not permitted.
   * Tests must successfully run to completion.
   * Storage platform must be configured in a manner safe and practicable for a *Production-level* environment.
 
