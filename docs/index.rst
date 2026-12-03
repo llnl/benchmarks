@@ -43,6 +43,7 @@ ATS-6 Benchmarks. ATTENTION: This page is a work in progress and nothing is cons
    :caption: Storage
 
    storage/index
+   storage/priority1
 
 .. toctree::
    :maxdepth: 3
