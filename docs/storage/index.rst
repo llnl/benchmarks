@@ -44,7 +44,7 @@ Benchmark Overview
 Build/Run Rules Synopsis
 ========================
 
-1. IOZone: “out-of-the-box” performance
+1. IO500: “out-of-the-box” performance
 
   * Submissions must adhere to a fully-reprocible, `Production List <https://io500.org/the-lists#production-list>`_ submission. Hardware that is pending commercial availability is permitted.
   * Code modifications not permitted.
