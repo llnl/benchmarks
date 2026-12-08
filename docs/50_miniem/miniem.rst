@@ -169,15 +169,17 @@ Building
 Application Version
 -------------------
 
-The target application version corresponds to the Git SHA that the Trilinos git
-submodule at the root of this repository is set to (within ``trilinos``).
+The documented El Capitan build uses Trilinos commit
+``69ba8f3fead89050a3cf7111ae741d2283d3071e``. The clone helper below records
+this checkout explicitly.
 
 Refer to [TrilinosBuild]_ for guidance on configuring, building, and installing Trilinos for Mini-EM.
 
 Instructions will be provided on how to build Mini-EM for the following systems:
 
 * Generic (see :ref:`Mini-EMBuildGeneric`)
-* Advanced Technology System 4 (ATS-4), also known as El Capitan
+* Advanced Technology System 4 (ATS-4), also known as El Capitan (see
+  :ref:`Mini-EMBuildATS4`)
 * CTS-2 GPU system Hops
 
 
@@ -200,6 +202,45 @@ environments.
 These CI environments and the ``pr_reproducer`` workflow are the recommended
 starting points for generic Mini-EM builds because they provide known Trilinos
 TPL configurations before site-specific system instructions are applied.
+
+
+.. _Mini-EMBuildATS4:
+
+El Capitan
+----------
+
+The El Capitan build is driven by a small wrapper script and a site-specific
+ATDM environment helper. The top-level scripts are provided below for reference
+and download.
+
+The source clone helper checks out the Trilinos commit used for the documented
+El Capitan build. It can be downloaded from :download:`clone--miniem.sh
+<clone--miniem.sh>`.
+
+.. literalinclude:: clone--miniem.sh
+   :language: sh
+
+The El Capitan build wrapper can be downloaded from
+:download:`build--elcapitan--miniem--modern.sh
+<build--elcapitan--miniem--modern.sh>`.
+
+.. literalinclude:: build--elcapitan--miniem--modern.sh
+   :language: bash
+
+This wrapper assumes the support scripts
+:download:`build-trilinos-classic2.sh <build-trilinos-classic2.sh>` and
+:download:`jje_atdm2.sh <jje_atdm2.sh>` are in the same directory. The wrapper
+sets the Mini-EM source tree to ``./miniem`` and the installation root to
+``./install`` by default. It also creates compatibility symlinks named
+``Trilinos`` and ``trilinos`` that point to the ``miniem`` checkout.
+
+The build configuration enables HIP, uses the AMD/ROCm toolchain, targets the
+GFX942 APU architecture, builds static libraries, enables the Mini-EM
+example/test binaries, and installs the result. A representative successful build
+used ``ROCM_VERSION=7.14.0``, produced a build directory under
+``/tmp/$USER/build/<build-id>/trilinos``, installed under
+``./install/<build-id>/trilinos``, and completed the configure/build/install
+workflow in approximately 15 minutes.
 
 
 Running
