@@ -126,15 +126,30 @@ Memory Usage
 ============
 
 Mini-EM memory usage depends on the selected problem size and the Trilinos
-Multigrid / solver configuration.
-
-Memory-usage guidance will be filled in with ATS-6 profiling guidance.
+Multigrid / solver configuration. The input-deck element counts directly
+control the mesh size and therefore the amount of GPU memory consumed by the
+run.
 
 
 El Capitan - Single Node Memory and Problem Size
 ------------------------------------------------
 
-.. note:: Placeholder: insert single-node El Capitan memory and problem-size notes.
+The table and figure below show single-node El Capitan memory usage as the
+Mini-EM problem size is varied. The data are provided in
+:download:`miniem-memory-performance.csv <miniem-memory-performance.csv>`.
+
+.. csv-table:: Mini-EM single-node memory and performance on El Capitan
+   :file: miniem-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: miniem-memory-performance.png
+   :alt: Mini-EM single-node HIP memory usage on El Capitan as elements in each dimension vary.
+   :align: center
+   :width: 90%
+
+   Mini-EM single-node HIP memory usage on El Capitan as elements in each
+   dimension vary.
 
 
 Hops - Single Node Memory and Problem Size
