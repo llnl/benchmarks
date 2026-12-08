@@ -160,6 +160,7 @@ Example Scalability Results
 ***************************
 
 Performance typically increases with numbers of processes and/or nodes to a certain point. Example results are shown below for three runs where the total run score scales up due to increased IOPS numbers even though the Bandwidth does not.
+
 * 8 Nodes w/ 2 procs/node
 * 8 Nodes w/ 8 procs/node
 * 10 Nodes w/ 36 procs/node
@@ -218,4 +219,3 @@ Performance typically increases with numbers of processes and/or nodes to a cert
     [SCORE ] Bandwidth 3.140276 GiB/s : IOPS 35.168763 kiops : TOTAL 10.509026
 
 ..
-
