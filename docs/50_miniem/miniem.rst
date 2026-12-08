@@ -350,16 +350,16 @@ El Capitan build/install workflow. The checked-in run scripts expect
 For the El Capitan data shown in this document, the base single-node element
 count is ``124``. The run helper scales this base count for each node count so
 that the global problem weak-scales with the allocation size. To submit the
-1- through 64-node sweep used by the run bundle, execute the following from the
+1- through 384-node sweep used by the run bundle, execute the following from the
 run directory.
 
 .. code-block:: bash
 
-   MINIEM_ELEMENTS_LIST=124 MINIEM_NODE_LIST="1 2 4 8 16 32 64" ./memory-sweep.sh
+   MINIEM_ELEMENTS_LIST=124 MINIEM_NODE_LIST="1 2 4 8 16 32 64 128 256 384" ./memory-sweep.sh
 
 Each submitted job creates a directory named with the node count, base element
 count, Flux job id, timestamp, and retry number, for example
-``retry-N0064-E124-F<fluxid>-T00-D<timestamp>-R<random>``. The Mini-EM stdout
+``retry-N0384-E124-F<fluxid>-T00-D<timestamp>-R<random>``. The Mini-EM stdout
 and stderr files in those directories contain the FOM block described in
 :ref:`Mini-EMFigureOfMerit`.
 
