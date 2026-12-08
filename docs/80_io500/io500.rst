@@ -80,7 +80,7 @@ Find
 Figures of Merit
 ================
 
-Each complete IO500 run will produce a *SCORE* for each of the bandwidth and metadata portions, and then for the entire run. Each SCORE is based on the geometric mean of the associated group of tests.
+As shown in the :ref:`results`, each complete IO500 run will produce measured performance results, a *SCORE* for each of the bandwidth and metadata portions, and an overall *TOTAL* score for the entire run. Each *SCORE* is based on the geometric mean of the associated group of tests.
 
 .. raw:: html
 
@@ -99,6 +99,7 @@ Each complete IO500 run will produce a *SCORE* for each of the bandwidth and met
 
     Score_{Overall} = \sqrt{Score_{BW} \times Score_{MD}}
 
+In addition to the reported *SCORE* figures, submissions should also provide the results for each test
 
 Problems
 ********
@@ -163,6 +164,8 @@ Results from each run, and the individual tests themselves, are stored in a time
 If a result is determined to be invalid, the first column of the *result_summary.txt* line will report **[RESULT-invalid]** and the final score itself will also be labeled as **[SCORE-invalid]**. If a *result_summary.txt* file is blank, test failures may be noted in the *result.txt* file.
 
 Submissions shall include both the result summary and a TAR archive of the results directory, cleaned of any non-relevant results.
+
+.. _results:
 
 Example Scalability Results
 ***************************
