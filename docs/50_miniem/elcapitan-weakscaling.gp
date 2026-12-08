@@ -1,6 +1,6 @@
 #!/usr/bin/env gnuplot
 
-# Plot MiniEM weak-scaling FOM per node from CSV.
+# Plot Mini-EM weak-scaling FOM per node from CSV.
 # Output: elcapitan-weakscaling.png
 
 set datafile separator comma
@@ -8,12 +8,12 @@ set encoding utf8
 set terminal pngcairo size 1200,720 enhanced font 'DejaVu Sans,12'
 set output 'elcapitan-weakscaling.png'
 
-# Okabe-Ito blue, matching the existing SPARTA styling.
+# Okabe-Ito blue for accessible contrast.
 set style line 1 lc rgb '#0072B2' lw 2 pt 7 ps 0.9 dt 1
 set style line 2 lc rgb '#6b7280' lw 1 dt 2
 
 # Titles / labels
-set title 'MiniEM Weak Scaling on El Capitan' font 'DejaVu Sans,18'
+set title 'Mini-EM Weak Scaling on El Capitan' font 'DejaVu Sans,18'
 set xlabel 'Node Count'
 set ylabel 'FOM/node (G-cell-steps/s/node)' textcolor rgb '#0b0b0b'
 

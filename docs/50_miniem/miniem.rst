@@ -1,10 +1,10 @@
-******
-MiniEM
-******
+*******
+Mini-EM
+*******
 
 .. note:: For any questions about ATS-6 ModSim benchmarks, please contact ATS6-ModSim-benchmarks <ats6-modsim-benchmarks@llnl.gov>.
 
-This is the documentation for the benchmark MiniEM. The content herein was
+This is the documentation for the benchmark Mini-EM. The content herein was
 created by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
@@ -22,8 +22,8 @@ considered unclassified with unlimited distribution under SAND2023-01069O.
 Purpose
 =======
 
-MiniEM solves a first order formulation of Maxwell's equations of
-electromagnetics. MiniEM is the [Trilinos]_ proxy driver for the
+Mini-EM solves a first order formulation of Maxwell's equations of
+electromagnetics. Mini-EM is the [Trilinos]_ proxy driver for the
 em­electromagnetics sub-problem solved by EMPIRE and exercises the relevant
 Trilinos components (i.e., Tpetra, Belos, MueLu, Ifpack2, Intrepid2, Panzer).
 
@@ -32,9 +32,9 @@ Problems
 ========
 
 The goal is to utilize the specified version of Trilinos (see
-:ref:`MiniEMApplicationVersion`) and run the benchmark problem correctly.
+:ref:`Mini-EMApplicationVersion`) and run the benchmark problem correctly.
 
-For MiniEM, the benchmark problem is driven by the Maxwell example input deck
+For Mini-EM, the benchmark problem is driven by the Maxwell example input deck
 "maxwell-large.xml" [Maxwell-Large]_.
 
 Useful input parameters (to be filled in with the ATS-6 values) include:
@@ -47,13 +47,13 @@ Useful input parameters (to be filled in with the ATS-6 values) include:
 Figure of Merit
 ---------------
 
-Each MiniEM simulation writes out a Figure of Merit (FOM) block to STDOUT.
+Each Mini-EM simulation writes out a Figure of Merit (FOM) block to STDOUT.
 The benchmark FOM is computed from the number of cells, the number of time
 steps, and the time spent in the Belos linear solve.
 
 The key quantity to track is the bottom entry in the FOM block. For
-ATS-6, example values and figures will be inserted here to mimic
-SPARTA's presentation.
+ATS-6, example values and figures will be inserted here as data become
+available.
 
 
 Source code modifications
@@ -61,7 +61,7 @@ Source code modifications
 
 Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
 
-For MiniEM, vendor/source changes should preserve the intended Multigrid
+For Mini-EM, vendor/source changes should preserve the intended Multigrid
 solver approach and its integration into the Trilinos solver stack.
 
 
@@ -69,7 +69,7 @@ System Information
 ==================
 
 The platforms utilized for ATS-6 benchmarking activities will be listed and
-described here (mimicking SPARTA / LAMMPS).
+described here.
 
 - Advanced Technology System 4 (ATS-4), also known as El Capitan (placeholder)
 - CTS-2 GPU system Hops (placeholder)
@@ -78,7 +78,7 @@ described here (mimicking SPARTA / LAMMPS).
 Building
 ========
 
-.. _MiniEMApplicationVersion:
+.. _Mini-EMApplicationVersion:
 
 Application Version
 -------------------
@@ -86,13 +86,13 @@ Application Version
 The target application version corresponds to the Git SHA that the Trilinos git
 submodule at the root of this repository is set to (within ``trilinos``).
 
-Refer to [TrilinosBuild]_ for guidance on configuring, building, and installing Trilinos for MiniEM.
+Refer to [TrilinosBuild]_ for guidance on configuring, building, and installing Trilinos for Mini-EM.
 
 
 Running
 =======
 
-Instructions are provided on how to run MiniEM for the systems below (ATS-4 /
+Instructions are provided on how to run Mini-EM for the systems below (ATS-4 /
 Hops). For now, these sections contain placeholders ready to be filled with
 the ATS-6 run recipes and example outputs.
 
@@ -100,22 +100,22 @@ the ATS-6 run recipes and example outputs.
 El Capitan
 ----------
 
-.. note:: Placeholder: add the El Capitan run instructions for MiniEM (mimic SPARTA's El Capitan section).
+.. note:: Placeholder: add the El Capitan run instructions for Mini-EM.
 
 
 Hops
 ----
 
-.. note:: Placeholder: add the Hops run instructions for MiniEM (mimic SPARTA's Hops section).
+.. note:: Placeholder: add the Hops run instructions for Mini-EM.
 
 
 Validation
 ===========
 
-MiniEM provides a correctness check based on the Maxwell analytic solution
+Mini-EM provides a correctness check based on the Maxwell analytic solution
 input deck "maxwell-analyticSolution.xml" [Maxwell-AnalyticSolution]_.
 
-Validation procedure placeholder (to be aligned with SPARTA / LAMMPS):
+Validation procedure placeholder:
 
 1. Run the analytic-solution case with the unmodified benchmark.
 2. Run the analytic-solution case with the modified benchmark.
@@ -125,23 +125,22 @@ Validation procedure placeholder (to be aligned with SPARTA / LAMMPS):
 Memory Usage
 ============
 
-MiniEM memory usage depends on the selected problem size and the Trilinos
+Mini-EM memory usage depends on the selected problem size and the Trilinos
 Multigrid / solver configuration.
 
-Memory-usage guidance placeholder (to be aligned with SPARTA / LAMMPS and
-later filled in with ATS-6 profiling guidance).
+Memory-usage guidance will be filled in with ATS-6 profiling guidance.
 
 
 El Capitan - Single Node Memory and Problem Size
 ------------------------------------------------
 
-.. note:: Placeholder: insert single-node El Capitan memory + problem-size notes (mimic SPARTA's Memory Usage sections).
+.. note:: Placeholder: insert single-node El Capitan memory and problem-size notes.
 
 
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
-.. note:: Placeholder: insert single-node Hops memory + problem-size notes (mimic SPARTA's Memory Usage sections).
+.. note:: Placeholder: insert single-node Hops memory and problem-size notes.
 
 
 Baseline on El Capitan
@@ -153,7 +152,7 @@ Weak-scaling / baseline results for El Capitan will be presented here.
 Compute Figure of Merit
 -----------------------
 
-.. note:: Placeholder: describe how to compute/extract the MiniEM FOM for ATS-6 results (mimic SPARTA's Compute Figure of Merit subsection).
+.. note:: Placeholder: describe how to compute and extract the Mini-EM FOM for ATS-6 results.
 
 
 El Capitan - Single Node
@@ -165,22 +164,22 @@ El Capitan - Single Node
 El Capitan - Many Nodes
 -----------------------
 
-.. _MiniEMResultsElCapitanScale:
+.. _Mini-EMResultsElCapitanScale:
 
 The weak-scaling data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
 
-.. csv-table:: MiniEM weak-scaling results on El Capitan
+.. csv-table:: Mini-EM weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
    :header-rows: 1
    :widths: 15 30 30 25
 
 .. figure:: elcapitan-weakscaling.png
-   :alt: MiniEM weak-scaling FOM on El Capitan from 1 to 384 nodes, with parallel efficiency annotations.
+   :alt: Mini-EM weak-scaling FOM on El Capitan from 1 to 384 nodes, with parallel efficiency annotations.
    :align: center
    :width: 90%
 
-   MiniEM weak-scaling Figure of Merit on El Capitan. Point annotations show
+   Mini-EM weak-scaling Figure of Merit on El Capitan. Point annotations show
    the corresponding parallel efficiency at each node count.
 
 
@@ -205,8 +204,8 @@ Hops - Many Nodes
 Performance Projection
 ======================
 
-.. note:: Placeholder: explain how ATS-6 MiniEM baseline results inform
-          performance projections (mimic SPARTA's Performance Projection section).
+.. note:: Placeholder: explain how ATS-6 Mini-EM baseline results inform
+          performance projections.
 
 
 References
