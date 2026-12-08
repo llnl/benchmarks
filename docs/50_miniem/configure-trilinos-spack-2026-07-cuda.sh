@@ -133,7 +133,7 @@ touch build.ninja rules.ninja
 #-D CUDA_cusolver_LIBRARY=$(spack location -i nvhpc)/Linux_x86_64/26.5/math_libs/lib64/libcusolver.so \
 #-D CUDA_cufft_LIBRARY=${CUDA_LIBS}/libcufft.so \
 
-#-D HDF5_INCLUDE_DIRS="/scratch/rppawlo/junk/spack/opt/spack/linux-rhel7-cascadelake/gcc-11.2.0/hdf5-1.14.3-xxjlniq6izxwovcgnjwhmeh7fnnz4u5n/incldue" \
+#-D HDF5_INCLUDE_DIRS="/scratch/rppawlo/junk/spack/opt/spack/linux-rhel7-cascadelake/gcc-11.2.0/hdf5-1.14.3-xxjlniq6izxwovcgnjwhmeh7fnnz4u5n/include" \
 #-D HDF5_LIBRARY_DIRS="/scratch/rppawlo/junk/spack/opt/spack/linux-rhel7-cascadelake/gcc-11.2.0/hdf5-1.14.3-xxjlniq6izxwovcgnjwhmeh7fnnz4u5n/lib" \
 #-D Netcdf_INCLUDE_DIRS:FILEPATH="/scratch/rppawlo/junk/spack/opt/spack/linux-rhel7-cascadelake/gcc-11.2.0/netcdf-c-4.9.2-auzviwnnd6my4crhthaq7ycghwgglfni/include" \
 #-D Netcdf_LIBRARY_DIRS:FILEPATH="/scratch/rppawlo/junk/spack/opt/spack/linux-rhel7-cascadelake/gcc-11.2.0/netcdf-c-4.9.2-auzviwnnd6my4crhthaq7ycghwgglfni/lib" \

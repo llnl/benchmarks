@@ -159,7 +159,7 @@ fi
 
 unset TMPDIR
 
-# have multiple verisons of ninja.
+# have multiple versions of ninja.
 spack load ninja
 spack load cmake
 spack load blas

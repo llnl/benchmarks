@@ -45,7 +45,7 @@ export ATDM_DUCT_TAPE_ADD_MPI_INCLIBS=${ATDM_DUCT_TAPE_ADD_MPI_INCLIBS:=false}
 
 export ATDM_LTO_THIN=${ATDM_LTO_THIN:=false}
 
-# these are optmizations that hipcc adds by default
+# these are optimizations that hipcc adds by default
 # we want to add them if not using hipcc
 # or disable to see if we can dodge build errors
 export AMD_EARLY_INLINE_ALL=${AMD_EARLY_INLINE_ALL:=false}
@@ -56,7 +56,7 @@ export ROCM_VERSION=${ROCM_VERSION:=6.4.2}
 
 USE_LLVM=${USE_LLVM:=false}
 
-# interal globals 
+# internal globals
 tpetra_assume_gpu_aware_mpi=true
 
 have_apu=false;
@@ -1197,7 +1197,7 @@ function atdm_add_tpls(){
       args+=(
   	  "-DDLlib_INCLUDE_DIRS=${ROCM_PATH}/include"
   	  "-DDLlib_LIBRARY_DIRS=${ROCM_PATH}/lib"
-      # DO NOT link the GTL, as if it brings in a differnet ROCM you  are hosed ${CRAY_MPICH_ROOTDIR}/gtl/lib/
+      # DO NOT link the GTL, as if it brings in a different ROCM you  are hosed ${CRAY_MPICH_ROOTDIR}/gtl/lib/
       # mpi_gtl_hsa
       # even if we TPL enable the ROCM libs,  we still want to include amdhip64 for MPI
   	  "-DDLlib_LIBRARY_NAMES=dl;m"

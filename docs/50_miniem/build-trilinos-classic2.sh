@@ -57,7 +57,7 @@ ATDM_LINK_GTL=${ATDM_LINK_GTL:=true}
 ENABLE_RDC=${ENABLE_RDC:=false}
 
 CXX_STD=${CXX_STD:="20"}
-# these are optmizations that hipcc adds by default
+# these are optimizations that hipcc adds by default
 # we want to add them if not using hipcc
 # or disable to see if we can dodge build errors
 AMD_EARLY_INLINE_ALL=${AMD_EARLY_INLINE_ALL:=false}
@@ -312,7 +312,7 @@ exit
 
 if [[ "$RUN_TESTS" == "true" ]]; then
   echo running tests...
-  echo "starting 16 flux deamons"
+  echo "starting 16 flux daemons"
   flux start -s 16
   t0=${SECONDS}
   /p/lustre1/jjellio/spack/run_tests
