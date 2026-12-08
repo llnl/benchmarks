@@ -35,13 +35,29 @@ The goal is to utilize the specified version of Trilinos (see
 :ref:`Mini-EMApplicationVersion`) and run the benchmark problem correctly.
 
 For Mini-EM, the benchmark problem is driven by the Maxwell example input deck
-"maxwell-large.xml" [Maxwell-Large]_.
+"maxwell-large.xml" [Maxwell-Large]_. The problem describes a uniform mesh of a
+3D box, which makes it well suited for scaling studies. The stock input file can
+be found within the Trilinos repository at the aforementioned reference.
 
-Useful input parameters (to be filled in with the ATS-6 values) include:
+Useful parameters from this input deck are shown below.
 
-- ``X Elements``
-- ``Y Elements``
-- ``Z Elements``
+.. code-block::
+
+   <snip>
+   23    <ParameterList name="Inline Mesh">
+   <snip>
+   28      <ParameterList name="Mesh Factory Parameter List">
+   <snip>
+   35        <Parameter name="X Elements" type="int" value="40" />
+   36        <Parameter name="Y Elements" type="int" value="40" />
+   37        <Parameter name="Z Elements" type="int" value="40" />
+
+These parameters are described below.
+
+``X Elements, Y Elements, Z Elements``
+   This sets the size of the problem, which is the product of these three
+   quantities. These parameters are set to other values in the cases shown
+   herein. These values should be identical for the calculations herein.
 
 
 Figure of Merit
