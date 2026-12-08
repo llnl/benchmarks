@@ -28,55 +28,6 @@ MLPerf Storage tests `Training <https://github.com/mlcommons/storage/blob/main/t
         - The fifth argument specifies the I/O interface to use: <file|s3>
         - Additional parameters are supported to simulate different accelerators types and quantities, file/object counts, and more.
 
-Code Version
-============
-
-Submissions will use version 3.0.46 or later of the MLPerf Storage code:
-
-.. code-block:: bash
-
-   $ git clone https://github.com/mlcommons/storage.git
-   cd storage
-   $ ./mlpstorage version
-   3.0.46
-
-.. _problems:
-
-Problems
-========
-
-FCR submissions are required to contain two sets of results for each of the following four benchmarks, with one set for each of the two (#Hosts : #Accelerators) combinations. Each run must adhere to the configuration parameters in the sub-bullets to each benchmark specification below.
-
-Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark and *may optionally* submit results for runs across multiple nodes or for modified *Open* runs, documenting any modifications in the submission. Checkpointing runs with the Llama3-8b model must run with an aggregate total of 8 processes.
-
-    1) Training - RetinaNet - File
-        - Mode: closed
-        - Model: RetinaNet
-        - Number of (hosts:accelerators): (1:4),(10:40)
-        - Accelerator type: b200
-        - I/O interface: file
-        - Num files: <specified by *datasize* command>
-    2) Checkpointing - RetinaNet - File
-        - Mode: closed
-        - Model: Llama3-8b
-        - Number of (hosts:processes): (1:8),(8:8)
-        - Accelerator type: b200
-        - I/O interface: file
-    3) Training - RetinaNet - Object
-        - Mode: closed
-        - Model: RetinaNet
-        - Number of (hosts:accelerators): (1:4),(10:40)
-        - Accelerator type: b200
-        - I/O interface: object (s3)
-        - Num objects: <specified by *datasize* command>
-    4) Checkpointing - RetinaNet - Object
-        - Mode: closed
-        - Model: Llama3-8b
-        - Number of (hosts:processes): (1:8),(8:8)
-        - Accelerator type: b200
-        - I/O interface: object (s3)
-
-
 .. _foms:
 
 Figures of Merit
@@ -122,6 +73,42 @@ Figures of Merit (FoMs) are printed in the *dlio.log* files in each run's result
     [METRIC] ==========================================================
 ..
 
+.. _problems:
+
+Problems
+********
+
+FCR submissions are required to contain two sets of results for each of the following four benchmarks, with one set for each of the two (#Hosts : #Accelerators) combinations. Each run must adhere to the configuration parameters in the sub-bullets to each benchmark specification below.
+
+Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark and *may optionally* submit results for runs across multiple nodes or for modified *Open* runs, documenting any modifications in the submission. Checkpointing runs with the Llama3-8b model must run with an aggregate total of 8 processes.
+
+    1) Training - RetinaNet - File
+        - Mode: closed
+        - Model: RetinaNet
+        - Number of (hosts:accelerators): (1:4),(10:40)
+        - Accelerator type: b200
+        - I/O interface: file
+        - Num files: <specified by *datasize* command>
+    2) Checkpointing - RetinaNet - File
+        - Mode: closed
+        - Model: Llama3-8b
+        - Number of (hosts:processes): (1:8),(8:8)
+        - Accelerator type: b200
+        - I/O interface: file
+    3) Training - RetinaNet - Object
+        - Mode: closed
+        - Model: RetinaNet
+        - Number of (hosts:accelerators): (1:4),(10:40)
+        - Accelerator type: b200
+        - I/O interface: object (s3)
+        - Num objects: <specified by *datasize* command>
+    4) Checkpointing - RetinaNet - Object
+        - Mode: closed
+        - Model: Llama3-8b
+        - Number of (hosts:processes): (1:8),(8:8)
+        - Accelerator type: b200
+        - I/O interface: object (s3)
+
 Source code modifications
 *************************
 
@@ -131,6 +118,7 @@ Please see :ref:`StorageRunRules` for general guidance on allowed modifications.
 
 Installation
 ************
+
 
 Installation of MLPerf Storage can be done by following the `Installation Instructions <https://github.com/mlcommons/storage#installation>`_.
 
@@ -142,6 +130,12 @@ MLPerf Storage is dependent on a working MPI environment and numerous Python pac
   $ ./setup_env.sh && source .venv/bin/activate
   $ (mlpstorage) $
 
+Submissions will use version 3.0.46 or later of the MLPerf Storage code:
+
+.. code-block:: bash
+
+   $ (mlpstorage) $ version
+   3.0.46
 .. _running:
 
 Running
