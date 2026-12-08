@@ -96,8 +96,58 @@ Source code modifications
 
 Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
 
-For Mini-EM, vendor/source changes should preserve the intended Multigrid
-solver approach and its integration into the Trilinos solver stack.
+The authors of this benchmark invite vendors to propose algorithmic
+improvements that: (1.) do not alter the current Multigrid solver approach; and
+(2.) follow the advice given in previous subsections. Please email the authors
+with any questions about what is or is not in scope. Some additional guidance is
+provided below.
+
+A minimum of one level of V-cycle is required for both sub-hierarchies to ensure
+the Trilinos MueLu Algebraic Multigrid (AMG) code path is exercised. This
+behavior is reflected in the benchmark problem and needs to be preserved with
+vendor changes. In essence, the solver sets up two sub-problems, and each is
+solved using AMG. Example Multigrid output that demonstrates this is below. It
+is appropriate for the following characteristics of this output to be preserved.
+
+* ``Scalar`` should be ``double`` (e.g., line 838)
+* ``Number of levels`` should be at least ``2`` (e.g., line 839)
+* ``Cycle type`` should be ``V`` (e.g., line 842)
+
+.. code-block::
+
+   835 --------------------------------------------------------------------------------
+   836 ---                            Multigrid Summary RefMaxwell coarse (1,1)     ---
+   837 --------------------------------------------------------------------------------
+   838 Scalar              = double
+   839 Number of levels    = 2
+   840 Operator complexity = 1.02
+   841 Smoother complexity = 1.07
+   842 Cycle type          = V
+   843
+   844 level  rows   nnz      nnz/row  c ratio  procs
+   845   0  21510  1840968  85.59                 5
+   846   1  687    29525    42.98    31.31        1
+
+Additionally, there are a couple of parameters within "solverMueLu.xml" that
+should not be altered since changes will impact the Multigrid work. The
+specified target size for the coarse grid problems should not be modified. These
+parameters are highlighted below for reference.
+
+.. code-block::
+   :emphasize-lines: 10,12
+
+   <ParameterList name="Linear Solver">
+     <ParameterList name="Preconditioner Types">
+       <ParameterList name="Teko">
+         <ParameterList name="Inverse Factory Library">
+           <ParameterList name="Maxwell">
+             <ParameterList name="S_E Preconditioner">
+               <ParameterList name="Preconditioner Types">
+                 <ParameterList name="MueLuRefMaxwell">
+                   <ParameterList name="refmaxwell: 11list">
+                     <Parameter name="coarse: max size" type="int" value="2500"/>
+                   <ParameterList name="refmaxwell: 22list">
+                     <Parameter name="coarse: max size" type="int" value="2500"/>
 
 
 System Information
@@ -148,13 +198,38 @@ Validation
 ===========
 
 Mini-EM provides a correctness check based on the Maxwell analytic solution
-input deck "maxwell-analyticSolution.xml" [Maxwell-AnalyticSolution]_.
+input deck "maxwell-analyticSolution.xml" [Maxwell-AnalyticSolution]_. This will
+output analytic error values (see below for an example) and will cause the
+simulation to fail, returning a non-zero exit code, if it exceeds appropriate
+thresholds. This should be used to verify the build of Mini-EM upon the system
+to assess both the used programming environment and any changes made to the
+benchmark.
 
-Validation procedure placeholder:
+.. code-block::
+   :emphasize-lines: 2
 
-1. Run the analytic-solution case with the unmodified benchmark.
-2. Run the analytic-solution case with the modified benchmark.
-3. Compare analytic error thresholds and/or failure criteria.
+   The Belos solver "GMRES block system" of type ""Belos::BlockGmresSolMgr": {Flexible: true, Num Blocks: 10, Maximum Iterations: 10, Maximum Restarts: 20, Convergence Tolerance: 1e-08}" returned a solve status of "SOLVE_STATUS_CONVERGED" in 1 iterations with total CPU time of 0.0189103 sec
+   L2 Error E maxwell - analyticSolution = 0.0566793
+
+   * finished time step 6, t = 5e-09
+   **************************************************
+
+This case can be run by following the overall run instructions and replacing the
+benchmark input file with "maxwell-analyticSolution.xml". Example output of a
+failed case is provided below; note that this case exited with an exit code of
+134.
+
+.. code-block::
+
+   what():  /path/to/trilinos/packages/panzer/mini-em/example/BlockPrec/main.cpp:690:
+
+   Throw number = 1
+
+   Throw test that evaluated to true: !( (std::sqrt(Thyra::get_ele(*g,0))) < (0.065) )
+
+   Error, (std::sqrt(Thyra::get_ele(*g,0)) = 0.0819696) < (0.065 = 0.065)! FAILED!
+   terminate called after throwing an instance of 'std::out_of_range'
+   what():  /path/to/trilinos/packages/panzer/mini-em/example/BlockPrec/main.cpp:690:
 
 
 Memory Usage
