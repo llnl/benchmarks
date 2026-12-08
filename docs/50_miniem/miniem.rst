@@ -165,10 +165,23 @@ El Capitan - Single Node
 El Capitan - Many Nodes
 -----------------------
 
-.. note:: Placeholder: insert El Capitan many-node / weak-scaling data, including:
+.. _MiniEMResultsElCapitanScale:
 
-- A CSV-table of the results
-- A figure suitable for quick visual comparison
+The weak-scaling data are provided in
+:download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
+
+.. csv-table:: MiniEM weak-scaling results on El Capitan
+   :file: elcapitan-weakscaling.csv
+   :header-rows: 1
+   :widths: 15 30 30
+
+.. figure:: elcapitan-weakscaling.png
+   :alt: MiniEM weak-scaling FOM on El Capitan from 1 to 384 nodes, with parallel efficiency annotations.
+   :align: center
+   :width: 90%
+
+   MiniEM weak-scaling Figure of Merit on El Capitan. Point annotations show
+   the corresponding parallel efficiency at each node count.
 
 
 Supplemental Results on Hops
