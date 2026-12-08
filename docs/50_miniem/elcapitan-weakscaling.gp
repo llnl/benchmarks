@@ -30,8 +30,9 @@ set mxtics 1
 set format x '%g'
 
 # Y axis
-set format y '%.2f'
-set yrange [52:80]
+set format y '%.3f'
+set yrange [0.05:0.08]
+set ytics 0.005
 
 set lmargin 12
 set rmargin 9
@@ -39,17 +40,17 @@ set bmargin 5
 set tmargin 5
 
 # Baseline (Node 1 FOM/node)
-baseline_fom = 77.1135
+baseline_fom = 0.0771135
 
 # Horizontal baseline arrow and label box
 set arrow 1 from graph 0, first baseline_fom to graph 1, first baseline_fom nohead back ls 2
 set style textbox opaque fc rgb '#ffffff' noborder margins 0.6,0.25
-set label 3 sprintf('Node 1 FOM = %.2f', baseline_fom) at graph 0.58, first baseline_fom center front boxed tc rgb '#374151'
+set label 3 sprintf('Node 1 FOM = %.3f', baseline_fom) at graph 0.58, first baseline_fom center front boxed tc rgb '#374151'
 
 # Efficiency labels at endpoints (based on Parallel Efficiency column)
 # Place the endpoint label for the last node near the last data point,
 # not on the baseline horizontal line.
-last_fom_node = 54.7057
+last_fom_node = 0.0547057
 set label 1 '100.0%' at graph 0, first baseline_fom left offset char 0.3,1.1 tc rgb '#374151'
 set label 2 '70.9%' at 384, last_fom_node right offset char -0.3,-1.4 tc rgb '#374151'
 

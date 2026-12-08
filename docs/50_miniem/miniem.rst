@@ -60,16 +60,35 @@ These parameters are described below.
    herein. These values should be identical for the calculations herein.
 
 
+.. _Mini-EMFigureOfMerit:
+
 Figure of Merit
 ---------------
 
 Each Mini-EM simulation writes out a Figure of Merit (FOM) block to STDOUT.
-The benchmark FOM is computed from the number of cells, the number of time
-steps, and the time spent in the Belos linear solve.
+The relevant portion of this block is shown in the example below.
 
-The key quantity to track is the bottom entry in the FOM block. For
-ATS-6, example values and figures will be inserted here as data become
-available.
+.. code-block::
+
+   =================================
+   FOM Calculation
+   =================================
+     Number of cells = 22879488
+     Time for Belos Linear Solve = 26.1972 seconds
+     Number of Time Steps (one linear solve per step) = 100
+     FOM ( num_cells * num_steps / solver_time / 1000) = 87335.5 k-cell-steps per second
+   =================================
+
+The number of steps, specified with the ``--numTimeSteps`` command line option,
+must be large enough so the time for the Belos Linear Solve is greater than 600
+seconds, i.e., so the solver runs for at least 10 minutes. The figure of merit
+is the bottom entry in this block, i.e., ``FOM ( num_cells * num_steps /
+solver_time / 1000)``. Mini-EM reports this quantity in k-cell-steps per second;
+reported ATS-6 plots convert it to G-cell-steps per second.
+
+It is desired to capture the FOM for varying problem sizes that encompass
+utilizing 35% to 75% of available memory. The ultimate goal is to maximize this
+throughput FOM while utilizing at least 50% of available memory.
 
 
 Source code modifications
@@ -183,7 +202,11 @@ Weak-scaling / baseline results for El Capitan will be presented here.
 Compute Figure of Merit
 -----------------------
 
-.. note:: Placeholder: describe how to compute and extract the Mini-EM FOM for ATS-6 results.
+As described in :ref:`Mini-EMFigureOfMerit`, Mini-EM reports the FOM in
+k-cell-steps per second. For the El Capitan weak-scaling results, this value is
+converted to G-cell-steps per second by dividing by 1,000,000. The plotted
+quantity is FOM per node, i.e., the G-cell-steps per second value divided by the
+node count.
 
 
 El Capitan - Single Node
