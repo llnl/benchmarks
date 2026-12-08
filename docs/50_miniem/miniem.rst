@@ -60,6 +60,9 @@ These parameters are described below.
    quantities. These parameters are set to other values in the cases shown
    herein. These values should be identical for the calculations herein.
 
+The El Capitan weak-scaling data shown later in this document use
+``X Elements = Y Elements = Z Elements = 124``.
+
 
 .. _Mini-EMFigureOfMerit:
 
@@ -417,7 +420,8 @@ El Capitan - Many Nodes
 
 .. _Mini-EMResultsElCapitanScale:
 
-The weak-scaling data are provided in
+The weak-scaling data use ``X Elements = Y Elements = Z Elements = 124`` in the
+Mini-EM input deck. The data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
 
 .. csv-table:: Mini-EM weak-scaling results on El Capitan
@@ -426,12 +430,13 @@ The weak-scaling data are provided in
    :widths: 15 30 30 25
 
 .. figure:: elcapitan-weakscaling.png
-   :alt: Mini-EM weak-scaling FOM on El Capitan from 1 to 384 nodes, with parallel efficiency annotations.
+   :alt: Mini-EM weak-scaling FOM on El Capitan from 1 to 384 nodes for X, Y, and Z element counts of 124, with parallel efficiency annotations.
    :align: center
    :width: 90%
 
-   Mini-EM weak-scaling Figure of Merit on El Capitan. Point annotations show
-   the corresponding parallel efficiency at each node count.
+   Mini-EM weak-scaling Figure of Merit on El Capitan for ``X Elements = Y
+   Elements = Z Elements = 124``. Point annotations show the corresponding
+   parallel efficiency at each node count.
 
 
 Supplemental Results on Hops
