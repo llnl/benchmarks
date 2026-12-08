@@ -8,6 +8,7 @@ This is the documentation for the benchmark Mini-EM. The content herein was
 created by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
+- `Zakari Echo <mailto:zeckert@sandia.gov>`_
 - `Christian A. Glusa <mailto:caglusa@sandia.gov>`_
 - `Roger P. Pawlowski <mailto:rppawlo@sandia.gov>`_
 - `Joel O. Stevenson <mailto:josteve@sandia.gov>`_
@@ -172,6 +173,33 @@ The target application version corresponds to the Git SHA that the Trilinos git
 submodule at the root of this repository is set to (within ``trilinos``).
 
 Refer to [TrilinosBuild]_ for guidance on configuring, building, and installing Trilinos for Mini-EM.
+
+Instructions will be provided on how to build Mini-EM for the following systems:
+
+* Generic (see :ref:`Mini-EMBuildGeneric`)
+* Advanced Technology System 4 (ATS-4), also known as El Capitan
+* CTS-2 GPU system Hops
+
+
+.. _Mini-EMBuildGeneric:
+
+Generic
+-------
+
+The Trilinos Framework team maintains a set of supported CI environments in the
+`Trilinos containers repository <https://github.com/trilinos/containers>`_. Each
+Dockerfile is standalone, is built on top of a UBI base image, and builds up
+through the Trilinos TPL stack; the containers do not build Trilinos itself.
+
+Trilinos also provides the ``commonTools/pr_reproducer`` script, which includes
+easy-to-use tools for configuring and building different Trilinos
+configurations. Work is ongoing to extend this script so that the same
+infrastructure can be used for arbitrary development inside the same supported
+environments.
+
+These CI environments and the ``pr_reproducer`` workflow are the recommended
+starting points for generic Mini-EM builds because they provide known Trilinos
+TPL configurations before site-specific system instructions are applied.
 
 
 Running
