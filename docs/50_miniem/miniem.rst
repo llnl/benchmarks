@@ -180,7 +180,7 @@ Instructions will be provided on how to build Mini-EM for the following systems:
 * Generic (see :ref:`Mini-EMBuildGeneric`)
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see
   :ref:`Mini-EMBuildATS4`)
-* CTS-2 GPU system Hops
+* CTS-2 GPU system Hops (see :ref:`Mini-EMBuildHops`)
 
 
 .. _Mini-EMBuildGeneric:
@@ -241,6 +241,59 @@ used ``ROCM_VERSION=7.14.0``, produced a build directory under
 ``/tmp/$USER/build/<build-id>/trilinos``, installed under
 ``./install/<build-id>/trilinos``, and completed the configure/build/install
 workflow in approximately 15 minutes.
+
+
+.. _Mini-EMBuildHops:
+
+Hops
+----
+
+The Hops build uses a Spack environment and a CUDA/Hopper Trilinos configure
+script. The environment loader can use an existing ``empire-hops`` Spack
+environment or build the required TPL stack when requested.
+
+The Hops environment script can be downloaded from
+:download:`load-env-spack-2026-07.sh <load-env-spack-2026-07.sh>`.
+
+.. literalinclude:: load-env-spack-2026-07.sh
+   :language: bash
+
+For the documented Hops setup, source the environment loader with ``-b``, ``-p``,
+and ``-c``. These options build the TPL stack, set Sandia proxies, and select the
+CUDA path, respectively.
+
+.. code-block:: bash
+
+   source ./load-env-spack-2026-07.sh -b -p -c
+
+The Hops Trilinos CUDA configure script can be downloaded from
+:download:`configure-trilinos-spack-2026-07-cuda.sh
+<configure-trilinos-spack-2026-07-cuda.sh>`.
+
+.. literalinclude:: configure-trilinos-spack-2026-07-cuda.sh
+   :language: bash
+
+After the environment is active, configure, build, and install Mini-EM-enabled
+Trilinos with the following commands.
+
+.. code-block:: bash
+
+   ./configure-trilinos-spack-2026-07-cuda.sh
+   ninja -k0
+   ninja install
+
+The Hops scripts assume ``BUILD_BASE_DIR`` is the current working directory. The
+source tree is expected at ``$BUILD_BASE_DIR/Trilinos``, Spack is rooted at
+``$BUILD_BASE_DIR/spack``, and Trilinos installs to
+``$BUILD_BASE_DIR/install-trilinos``. The configuration enables CUDA, CUSPARSE,
+CUSOLVER, CUBLAS, Kokkos CUDA, Tpetra CUDA, and the Kokkos ``HOPPER90``
+architecture. It also configures four GPUs per node via
+``Trilinos_CUDA_NUM_GPUS=4`` and disables Tpetra's GPU-aware MPI assumption with
+``TPETRA_ASSUME_GPU_AWARE_MPI=0``.
+
+The provided environment log demonstrates this setup using GCC 12.3.0, CUDA
+12.8.0, OpenMPI 4.1.6, Spack ``empire-hops``, and Spack-provided TPLs including
+CMake, Ninja, HDF5, parallel NetCDF, NetCDF-C, OpenBLAS, ccache, and GoogleTest.
 
 
 Running
