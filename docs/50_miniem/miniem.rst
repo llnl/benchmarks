@@ -430,6 +430,8 @@ control the mesh size and therefore the amount of GPU memory consumed by the
 run.
 
 
+.. _Mini-EMMemoryUsageElCapitan:
+
 El Capitan - Single Node Memory and Problem Size
 ------------------------------------------------
 
@@ -524,8 +526,19 @@ Hops - Many Nodes
 Performance Projection
 ======================
 
-.. note:: Placeholder: explain how ATS-6 Mini-EM baseline results inform
-          performance projections.
+For a target system, vendors should select the Mini-EM element count so that the
+benchmark uses at least half of the available memory on the primary compute
+engine. On GPU systems, this target applies to GPU memory; on CPU-only systems,
+this target applies to the relevant CPU memory available to the computation.
+
+Mini-EM throughput generally improves as the problem size increases, so it is
+valuable to run the largest problem that is practical. However, the selected
+problem size should leave enough memory headroom for communication buffers,
+solver setup, runtime variation, and scaling to the intended node counts. The
+single-node memory data in :ref:`Mini-EMMemoryUsageElCapitan` should be used to
+choose an initial problem size, and weak-scaling runs should then confirm that
+the selected size remains stable and performant across the projected allocation
+range.
 
 
 References
