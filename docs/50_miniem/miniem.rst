@@ -173,7 +173,7 @@ The weak-scaling data are provided in
 .. csv-table:: MiniEM weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
    :header-rows: 1
-   :widths: 15 30 30
+   :widths: 15 30 30 25
 
 .. figure:: elcapitan-weakscaling.png
    :alt: MiniEM weak-scaling FOM on El Capitan from 1 to 384 nodes, with parallel efficiency annotations.
