@@ -21,12 +21,27 @@ MLPerf Storage tests `Training <https://github.com/mlcommons/storage/blob/main/t
 
    mlpstorage <closed|open|whatif> <benchmark> <model|algorithm> <command> <file|object> ...
 
-        - The first argument is the *mode*: <open|closed>, allowing or disallowing customizations, respectively. All required FCR submissions will be *closed* runs.
+        - The first argument is the *mode*: <open|closed>, allowing or disallowing customizations, respectively. All required ATS-6 submissions will be *closed* runs.
         - The second argument is the workload benchmark to run: <checkpointing|training>
         - The third argument specifies the synthetic model to use, RetinaNet or UNet3D
         - The fourth argument denotes the benchmark action to perform: <datasize|datagen|run|configview>
         - The fifth argument specifies the I/O interface to use: <file|s3>
         - Additional parameters are supported to simulate different accelerators types and quantities, file/object counts, and more.
+
+Training
+========
+
+Training workloads simulate the training of a model across a given number of compute nodes with a specified number of simulated accelerators, e.g. an Nvidia B200, per node. The benchmark measures how busy it is able to keep those simulated accelerators while performing I/O. Results show the achieved utilization, throughput of the training session and throughput to the storage system.
+
+Checkpointing
+=============
+
+Checkpointing workloads measure how quickly a specified model can store (write) and load (read) a checkpoint to/from the provided storage system. Unlike the Training runs, the aggregate number of simulated accelerators used for the benchmark run is fixed according to which model is chosen. The number of MPI processes must match that number of accelerators. The choices of models for checkpointing tests, with the associated number of accelerators are:
+
+* Llama-3 8B:   8 accelerators
+* Llama-3 70B:  64 accelerators
+* Llama-3 405B: 512 accelerators
+* Llama-3 1T:   1024 accelerators
 
 .. _foms:
 
@@ -52,9 +67,8 @@ Figures of Merit (FoMs) are printed in the *dlio.log* files in each run's result
     [METRIC] train_au_meet_expectation: success
 ..
 
-* Checkpointing: Two results are reported for each Checkpointing test (save, load):
+* Checkpointing: For each of the three checkpointing model sizes (70B, 405B, 1T) and for each data access protocol (POSIX, S3), the following FoMs must be reported
 
-  * The specified number of simulated accelerators for the run
   * Duration: Maximum time across all processes
   * Throughput: Minimum throughput across all processes
 
@@ -78,34 +92,50 @@ Figures of Merit (FoMs) are printed in the *dlio.log* files in each run's result
 Problems
 ********
 
-FCR submissions are required to contain two sets of results for each of the following four benchmarks, with one set for each of the two (#Hosts : #Accelerators) combinations. Each run must adhere to the configuration parameters in the sub-bullets to each benchmark specification below.
+Training
+========
 
-Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark and *may optionally* submit results for runs across multiple nodes or for modified *Open* runs, documenting any modifications in the submission. Checkpointing runs with the Llama3-8b model must run with an aggregate total of 8 processes.
+MLPerf Storage Training submissions require two sets of results for each data access protocol (POSIX, S3):
+#. A measured run across one SSU using the maximum number of nodes, with 4 simulated Nvidia B200 accelerators per node, that the SSU can sustain at 85% or higher utilization .
+#. A projected maximum number of nodes, with 4 Nvidia B200s per node, that a 100PiB storage solution could sustain at 85% or higher utilization. 
+
+Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark.
 
     1) Training - RetinaNet - File
         - Mode: closed
         - Model: RetinaNet
-        - Number of (hosts:accelerators): (1:4),(10:40)
+        - Number of (hosts:accelerators): <Max sustainable as determined by respondent>
         - Accelerator type: b200
         - I/O interface: file
         - Num files: <specified by *datasize* command>
-    2) Checkpointing - RetinaNet - File
-        - Mode: closed
-        - Model: Llama3-8b
-        - Number of (hosts:processes): (1:8),(8:8)
-        - Accelerator type: b200
-        - I/O interface: file
-    3) Training - RetinaNet - Object
+    2) Training - RetinaNet - Object
         - Mode: closed
         - Model: RetinaNet
-        - Number of (hosts:accelerators): (1:4),(10:40)
+        - Number of (hosts:accelerators): <Max sustainable as determined by respondent>
         - Accelerator type: b200
         - I/O interface: object (s3)
         - Num objects: <specified by *datasize* command>
-    4) Checkpointing - RetinaNet - Object
+
+Checkpointing
+=============
+
+MLPerf Storage Checkpointing submissions require three sets of results for each data access protocol (POSIX, S3):
+#. A measured run across one SSU using the *Llama-3 70B* model with 64 simulated B200 accelerators.
+#. A measured run across one SSU using the *Llama-3 405B* model with 512 simulated B200 accelerators.
+#. A measured run across one SSU using the *Llama-3 1T* model with 1024 simulated B200 accelerators.
+
+Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark.
+
+    1) Checkpointing - RetinaNet - File
         - Mode: closed
-        - Model: Llama3-8b
-        - Number of (hosts:processes): (1:8),(8:8)
+        - Model: Llama3-[70B,405B,1T]
+        - Number of (processes): [64,512,1024]
+        - Accelerator type: b200
+        - I/O interface: file
+    2) Checkpointing - RetinaNet - Object
+        - Mode: closed
+        - Model: Llama3-[70B,405B,1T]
+        - Number of (hosts:processes): [64,512,1024]
         - Accelerator type: b200
         - I/O interface: object (s3)
 
@@ -118,7 +148,6 @@ Please see :ref:`StorageRunRules` for general guidance on allowed modifications.
 
 Installation
 ************
-
 
 Installation of MLPerf Storage can be done by following the `Installation Instructions <https://github.com/mlcommons/storage#installation>`_.
 
