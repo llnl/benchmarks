@@ -604,6 +604,12 @@ The weak-scaling data are provided in
    LAMMPS ACE weak-scaling Figure of Merit on El Capitan. Point annotations show
    the corresponding parallel efficiency at each node count.
 
+.. note::
+
+   A statistically relevant sampling of simulations was not carried out for these
+   data. Any jaggedness in the figure is therefore likely caused by run-to-run
+   variability and/or slow nodes.
+
 
 Supplemental Results on Hops
 ============================
