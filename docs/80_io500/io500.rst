@@ -107,7 +107,7 @@ Problems
 Responses to the ATS-6 Storage Element RFP will include the following IO500 results:
 
 #. Reported IO500 measurements and scores from a run on one (1) SSU filled to 85% capacity using the *minimum* number of clients required to achieve full SSU performance.
-#. Projected IO500 measurements and scores for a run on forty (40) SSUs filled to 85% capacity using the same ratio of clients to SSUs as the 1-SSU test.
+#. Projected IO500 measurements and scores for a run on a datastore of 100 PiB (FT) or 400 PiB (CT) filled to 85% capacity using the same ratio of clients to SSUs as the 1-SSU test.
 
 Source code and config file modifications
 *****************************************
