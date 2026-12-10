@@ -45,6 +45,6 @@ mpirun \
     "${dir_base}/hops-gpu-bind-with-numa.sh" \
     "${LAMMPS_APP}" \
         -sf kk -k on g 1 -pk kokkos neigh half newton on \
-        -in in.pace.fcr_short \
+        -in in.pace.fcr \
         -var Lprime "${lammps_lprime}" \
         -var nscale "${lammps_nscale}"
