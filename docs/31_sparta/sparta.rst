@@ -618,10 +618,21 @@ El Capitan - Single Node Memory and Problem Size
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
-.. note::
+The table and figure below show single-node Hops CUDA memory usage as the SPARTA
+problem size is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
 
-   This section will be updated with single-node Hops data showing how SPARTA
-   memory usage and performance vary with problem size.
+.. csv-table:: SPARTA single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: SPARTA single-node CUDA memory usage on Hops as nloc varies.
+   :align: center
+   :width: 90%
+
+   SPARTA single-node CUDA memory usage on Hops as ``nloc`` varies.
 
 
 .. _SPARTAResults:
