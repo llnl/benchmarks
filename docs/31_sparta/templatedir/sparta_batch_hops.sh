@@ -16,7 +16,7 @@
 # define runtime params
 sparta_nloc=${sparta_nloc:-305}
 sparta_nscale=${sparta_nscale:-1}
-is_kokkos_tools=${is_kokkos_tools:-0}
+is_kokkos_tools=${is_kokkos_tools:-1}
 
 # Dynamic SLURM/Flux environment
 slurm_job_nodes=${SLURM_JOB_NUM_NODES:-1}
@@ -30,10 +30,12 @@ echo "slurm_job_nodes=${slurm_job_nodes}"
 
 # define useful locations
 dir_base="` pwd -P `"
+dir_root="${dir_root:-`git rev-parse --show-toplevel`}"
+export SPARTA_APP="${SPARTA_APP:-${dir_root}/docs/31_sparta/sparta/_build/src/spa_kokkos_cuda}"
 
 # set up environment appropriately
-. ../sparta_env_hops.sh
-test ${is_kokkos_tools} -eq 1 && . kokkos_tools_env_hops.sh
+. "${dir_root}/docs/31_sparta/sparta_env_hops.sh"
+test ${is_kokkos_tools} -eq 1 && . "${dir_root}/docs/31_sparta/kokkos_tools_env_hops.sh"
 
 # run on 4 GPUs per node
 mpiexec \
