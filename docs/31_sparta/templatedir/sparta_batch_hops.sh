@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 
-#SBATCH: --time=1:00:00
-#SBATCH: --ntasks-per-node=4
-#SBATCH: --cpus-per-task=28
-#SBATCH: --gpus-per-task=1
-#SBATCH: --gpu-bind=closest
-#SBATCH: --account=fy150069
-#SBATCH: --license=rnfs01
-#SBATCH: --partition=short,batch
+#SBATCH --time=1:00:00
+#SBATCH --ntasks=4
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=28
+#SBATCH --gpus-per-task=1
+#SBATCH --gpu-bind=closest
+#SBATCH --account=fy150069
+#SBATCH --license=rnfs01
+#SBATCH --partition=short,batch
 
 # salloc -N 2 -n 8 --ntasks-per-node=4 --cpus-per-task=28 --gpus-per-task=1 --gpu-bind=closest -A fy200101 --time=4:00:00 -p short,batch --license=pscratch
 # e.g., to set the nloc parameter to a different value: sparta_nloc=355    flux batch sparta_batch.sh
@@ -43,7 +44,7 @@ mpiexec \
     -map-by ppr:2:socket:pe=28 \
     --bind-to core \
     ./hops-gpu-bind-with-numa.sh \
-    ../sparta/_build/src/spa_kokkos_cuda \
+    "${SPARTA_APP}" \
         -sf kk -k on g 1 \
         -in in.collide_halt_balance \
         -var nloc ${sparta_nloc} \

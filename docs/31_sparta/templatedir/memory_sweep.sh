@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-dir_prefix_wrk="${dir_prefix_wrk:-swp}"
+dir_prefix_wrk=${dir_prefix_wrk:-"swp"}
 num_retry=${num_retry:-0}
 
 for m_retry in ` seq 0 ${num_retry} ` ; do
