@@ -96,7 +96,7 @@ Training
 ========
 
 MLPerf Storage Training submissions require two sets of results for each data access protocol (POSIX, S3):
-#. A measured run across one SSU using the maximum number of nodes, with 4 simulated Nvidia B200 accelerators per node, that the SSU can sustain at 85% or higher utilization .
+#. A measured run across one SSU using the maximum number of nodes, with 4 simulated Nvidia B200 accelerators per node, that the SSU can sustain at 85% or higher utilization.
 #. A projected maximum number of nodes, with 4 Nvidia B200s per node, that a 100PiB storage solution could sustain at 85% or higher utilization. 
 
 Respondents are required to perform and submit results for an unmodified *Closed* run for each benchmark.
