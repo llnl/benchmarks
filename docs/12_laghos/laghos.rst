@@ -8,6 +8,8 @@ Purpose
 **Laghos** (LAGrangian High-Order Solver) [Laghos]_ is a miniapp that solves the time-dependent Euler equations of compressible gas dynamics in a moving Lagrangian frame using unstructured high-order finite element spatial discretization and explicit high-order time-stepping.
 It is available at https://github.com/CEED/Laghos .
 
+.. note:: For any questions about ATS-6 ModSim benchmarks, please contact ATS6-ModSim-benchmarks <ats6-modsim-benchmarks@llnl.gov>.
+
 Characteristics
 ===============
 
@@ -290,11 +292,11 @@ Performance Projection
 
 The last row of each table in the above baselines captures the performance on a single Scalable Unit (SU) of El Capitan (384 nodes, 1536 GPUs).
 
-To project Laghos performance for a Scalable Unit (SU), scale the number of MPI ranks to match the number of GPUs in the SU. There can be one or more MPI rank per GPU as long as each GPU has the same number of ranks. All other configuration options, including `-epm`, must remain unchanged.
+To project Laghos performance for a Scalable Unit (SU), scale the number of MPI ranks to match the number of GPUs in the SU. There can be one or more MPI rank per GPU as long as each GPU has the same number of ranks. Options related to problem/solver type and configurations (`-E0`, `-Sx`, `-Sy`, `-Sz`, `-oq`, `-s`, `-cfl`, `-ftz`, `-dtol`, `-cgm`, `-iv`) must not be changed.
 
-Any `-epm` value which uses **at least** 10% of the memory available on each node of the SU may be used.
+Any `-epm` value which uses **at least** 40% of the GPU memory available on each node of the SU may be used.
 See :ref:`RunningLaghos` for recommendations for selecting an appropriate `-epm` value.
-
+Typically larger values provide more work per rank and scale better.
 
 References
 ==========
