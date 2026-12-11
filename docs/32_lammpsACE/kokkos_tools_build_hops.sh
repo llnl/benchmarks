@@ -26,7 +26,7 @@ lscpu
 # clean and reset source
 pushd "${dir_src}"
 git clean -fdx
-git reset --hard
+# git reset --hard
 popd
 
 # create build directory
@@ -37,13 +37,13 @@ popd
 # list current environment
 module list
 # alter environment
-. sparta_env_hops.sh
+. lammps_env_hops.sh
 # list current environment
 module list
 pushd "${dir_build}"
 /usr/bin/time --verbose -- \
     nice -n 1 \
-        gmake CXX=CC
+        gmake
 popd
 
 # gracefully exit

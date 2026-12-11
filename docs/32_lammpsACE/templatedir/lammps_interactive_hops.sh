@@ -17,7 +17,7 @@
 # Define runtime parameters.
 lammps_lprime=${lammps_lprime:-64.0}
 lammps_nscale=${lammps_nscale:-1.0}
-is_kokkos_tools=${is_kokkos_tools:-0}
+is_kokkos_tools=${is_kokkos_tools:-1}
 slurm_job_nodes=${SLURM_JOB_NUM_NODES:-1}
 slurm_job_ranks=$(( slurm_job_nodes * 4 ))
 
