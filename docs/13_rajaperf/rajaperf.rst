@@ -140,6 +140,13 @@ For the RAJA Performance Suite Benchmark, we restrict source code modifications 
   may be proposed for improved performance.
 * RAJA may not be removed from *RAJA kernel variants* in the Suite or replaced
   with any other execution abstractions.
+* Many kernel variants provide multiple *tunings* that exist to compare different
+  implementation choices, for example ``compile_time_block_stride_loop_<block_size>``
+  and ``runtime_block_stride_loop_<block_size>``. An optimization may not be applied
+  to a tuning if that optimization is already represented by another tuning. For
+  example, making the block stride a compile-time constant in a
+  ``runtime_block_stride_loop_`` tuning is not permitted, since that is what the
+  ``compile_time_block_stride_loop_`` tuning measures.
 
 The non-RAJA (i.e., *Base*) kernel variants in the Suite are provided to show how
 each kernel may be implemented directly using the associated programming model without

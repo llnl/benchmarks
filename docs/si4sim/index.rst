@@ -59,6 +59,10 @@ Source code modification categories:
 
   * Aggressive code changes that enhance performance are permitted.  Optimizations that will be applicable to mission applications are of more value.
   * Algorithms fundamental to the program may not be replaced.  Wholesale algorithm changes or manual rewriting of loops that become strongly architecture specific are of less value.
+  * Optimizations may not be specific to one compiler or architecture in a way that would not reasonably apply to another compiler or architecture.  For example, the following are not permitted:
+
+    * hard-coding a hardware characteristic of the target system, such as assuming a GPU has 100 streaming multiprocessors (SMs) or compute units (CUs); and
+    * setting a fixed loop unrolling count to compensate for a particular compiler unrolling too much or too little.
   * The modified code must still pass validation tests.
   * Optimizations will be reviewed by subject matter experts for applicability to the larger application portfolio and other goals such as performance portability and programmer productivity.
 

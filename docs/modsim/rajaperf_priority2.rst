@@ -5,6 +5,7 @@ RAJA Performance Suite Tier 2 Kernels
 The main :doc:`RAJA Performance Suite Benchmark documentation
 <../13_rajaperf/rajaperf>` provides general information that applies to all kernels in the Benchmark,
 both Tier 1 and Tier2, such as purpose and characteristics, FOM, how to build and run, etc.
+The :ref:`source code modification rules <rajaperf_codemod-label>` described there apply to Tier 2 kernels as well.
 This section provides information specific to the Tier 2 kernels in the RAJA Performance Suite Benchmark.
 
 .. _rajaperf2_problems-label:
