@@ -50,6 +50,8 @@ For Kripke, we define the following restrictions on source code modifications:
 
 * Although the problem of interest requires 48 energy groups, and 80 angles, these values cannot be assumed to be constant. Compiler or code optimizations targeted at these values are not allowed.
 
+* Although the problem of interest uses the GDZ layout, Kripke provides kernels for all six data layouts (DGZ, DZG, GDZ, GZD, ZDG, and ZGD). Optimizations should ideally generalize to all layouts. At a minimum, an optimization that targets one layout or a subset of layouts must not decrease the performance of any other layout. For example, a change that improves GDZ performance but decreases ZGD performance is not permitted.
+
 Building
 ========
 To review the available Spack variants for Kripke, use
