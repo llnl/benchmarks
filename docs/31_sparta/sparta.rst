@@ -8,6 +8,7 @@ This is the documentation for the benchmark [SPARTA]_. The content
 herein was created by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
+- `James Elliott <mailto:jjellio@sandia.gov>`_
 - `Michael A. Gallis <mailto:magalli@sandia.gov>`_
 - `Stan Moore <mailto:stamoor@sandia.gov>`_
 
@@ -618,10 +619,26 @@ El Capitan - Single Node Memory and Problem Size
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
+The table and figure below show single-node Hops CUDA memory usage as the SPARTA
+problem size is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
+
 .. note::
 
-   This section will be updated with single-node Hops data showing how SPARTA
-   memory usage and performance vary with problem size.
+   The memory values in this section are for a single MPI rank/GPU, not for the
+   whole compute node.
+
+.. csv-table:: SPARTA single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: SPARTA single-rank/GPU CUDA memory usage on Hops as nloc varies.
+   :align: center
+   :width: 90%
+
+   SPARTA single-rank/GPU CUDA memory usage on Hops as ``nloc`` varies.
 
 
 .. _SPARTAResults:
@@ -679,28 +696,17 @@ Supplemental Results on Hops
 ============================
 
 SPARTA performance data on Hops (CTS-2 with Nvidia H100 GPUs) is provided as
-follows.
+follows. Single-node Hops memory and problem-size guidance is provided in
+:ref:`SPARTAMemoryUsageHops`.
 
 .. _ResultsSpartaCTS2GPU:
 
 Hops - Single Node
 ------------------
 
-.. note::
-
-   Single-node Hops results showing memory and problem-size variations are
-   forthcoming. See :ref:`SPARTAMemoryUsageHops`.
-
-
-.. _ResultsSpartaScaleCTS2GPU:
-
-Hops - Many Nodes
------------------
-
-.. note::
-
-   Hops weak-scaling trend data are forthcoming.
-
+The single-node Hops performance results are reported together with the memory
+sweep in :ref:`SPARTAMemoryUsageHops`. That table varies ``nloc`` and reports
+both the SPARTA FOM and the corresponding CUDA memory usage per MPI rank/GPU.
 
 
 Performance Projection
@@ -709,8 +715,8 @@ Performance Projection
 Use the system-specific memory guidance and baseline weak-scaling results above
 to select SPARTA problem sizes that use the available node memory while
 completing the benchmark run successfully. The El Capitan results can be used to
-project ATS-4 scalable-unit performance; analogous Hops data can be used for
-CTS-2+GPU projections once available.
+project ATS-4 scalable-unit performance; the Hops single-node memory/performance
+sweep can be used to select CTS-2 GPU problem sizes.
 
 
 References

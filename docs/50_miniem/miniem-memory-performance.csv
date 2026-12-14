@@ -1,4 +1,4 @@
-Elements in Each Dimension,HIP Memory (GiB),FOM (G-cell-steps per second per node)
+Elements in Each Dimension,HIP Memory per MPI rank/GPU (GiB),FOM (G-cell-steps per second per node)
 64,9.588138,0.048170
 96,30.931682,0.073620
 97,32.595973,0.070893
