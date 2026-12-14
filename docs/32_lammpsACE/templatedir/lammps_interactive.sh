@@ -9,8 +9,8 @@
 #flux: --setattr=thp=always
 #flux: --setattr=hugepages=512GB
 
-# e.g., to set the L parameter to a different value: lammps_len=2.0    flux batch lammps_batch.sh
-# e.g., to turn on Kokkos Tools Space Time:          is_kokkos_tools=1 flux batch lammps_batch.sh
+# e.g., to set the Lprime parameter to a different value: lammps_lprime=64.0 flux batch lammps_interactive.sh
+# e.g., to turn on Kokkos Tools Space Time:             is_kokkos_tools=1  flux batch lammps_interactive.sh
 
 # define runtime params
 lammps_lprime=${lammps_lprime:-64.0}
@@ -24,6 +24,7 @@ echo "flux_job_nodes=${flux_job_nodes}"
 
 # define useful locations
 dir_base="` pwd -P `"
+export LAMMPS_APP="${LAMMPS_APP:-${dir_base}/../lammps/_build/lmp}"
 
 # set up environment appropriately
 . lammps_env_elcapitan.sh
@@ -41,7 +42,7 @@ flux run \
      -o cpu-affinity=off \
      -o gpu-affinity=off \
      -o mpibind=on,smt:1,verbose:0 \
-     "${dir_base}/lammps/_build/lmp" \
+     "${LAMMPS_APP}" \
          -sf kk -k on g 1 -pk kokkos neigh half newton on \
          -in in.pace.fcr \
          -var Lprime ${lammps_lprime} \

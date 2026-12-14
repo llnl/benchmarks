@@ -276,6 +276,8 @@ how to build LAMMPS for the following systems:
 * Generic (see :ref:`BuildLammpsGeneric`)
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see
   :ref:`BuildLammpsATS4`)
+* Commodity Technology System 2 (CTS-2) with 4x Nvidia H100 GPUs, also known as
+  Hops (see :ref:`BuildLammpsHops`)
 
 
 .. _BuildLammpsGeneric:
@@ -309,6 +311,27 @@ reference.
    :language: bash
 
 
+.. _BuildLammpsHops:
+
+Hops
+----
+
+Instructions for building on Hops are provided below. These instructions assume
+this repository has been cloned and that the current working directory is at the
+top level of this repository.
+
+.. code-block:: bash
+
+   cd docs/32_lammpsACE
+   ./lammps_build_hops.sh
+
+The script discussed above is :download:`lammps_build_hops.sh
+<lammps_build_hops.sh>` and is produced below for convenience and reference.
+
+.. literalinclude:: lammps_build_hops.sh
+   :language: bash
+
+
 Running
 =======
 
@@ -317,6 +340,9 @@ systems:
 
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see :ref:`LAMMPSRunATS4`)
   * Profiling with Kokkos Tools on El Capitan (see :ref:`LAMMPSProfileKokkosTools`)
+* Commodity Technology System 2 (CTS-2) with 4x Nvidia H100 GPUs, also known as
+  Hops (see :ref:`LAMMPSRunHops`)
+  * Profiling with Kokkos Tools on Hops (see :ref:`LAMMPSProfileKokkosToolsHops`)
 
 
 .. _LAMMPSRunATS4:
@@ -324,12 +350,10 @@ systems:
 El Capitan
 ----------
 
-.. note::
-
-   This section will be updated with some more content soon.
-
-An example for performing simulations on El Capitan is
-provided below.
+LAMMPS ACE runs on El Capitan use the Flux batch wrapper
+:download:`templatedir/lammps_batch_elcapitan.sh
+<templatedir/lammps_batch_elcapitan.sh>`. An example for performing simulations
+on El Capitan is provided below.
 
 .. code-block:: bash
 
@@ -339,11 +363,14 @@ provided below.
    # next, go into the run folder
    cd useful
 
+   # create links to the LAMMPS executable, environment, and ACE potential
+   ./lammps_ln.sh
+
    # submit job and set parameters on command line if desired
-   #   this example sets L (aka lammps_len) to 64
+   #   this example sets Lprime (aka lammps_lprime) to 64
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   lammps_len=64 is_kokkos_tools=1 flux batch --nodes=1 lammps_batch_elcapitan.sh
+   lammps_lprime=64 is_kokkos_tools=1 flux batch --nodes=1 lammps_batch_elcapitan.sh
 
 
 .. _LAMMPSProfileKokkosTools:
@@ -376,6 +403,78 @@ approximately 99.6 GB of memory allocated on each GPU.
    KOKKOS HIP SPACE:
    ===================
    MAX MEMORY ALLOCATED: 99615719.6 kB
+
+
+.. _LAMMPSRunHops:
+
+Hops
+----
+
+An example for performing simulations on Hops is provided below.
+
+.. code-block:: bash
+
+   # first, copy templatedir into something useful
+   cp -a templatedir useful
+
+   # next, go into the run folder
+   cd useful
+
+   # create links to the LAMMPS executable, Hops environment, and ACE potential
+   ./lammps_ln.sh
+
+   # submit job and set parameters on command line if desired
+   #   this example sets Lprime (aka lammps_lprime) to 64
+   #   this example turns on Kokkos Tools profiling (aka is_kokkos_tools)
+   #   this example runs on 1 node through the script's SBATCH defaults
+   lammps_lprime=64 is_kokkos_tools=1 sbatch ./lammps_interactive_hops.sh
+
+The Hops problem-size sweep used for the Hops memory/performance data can be run
+from the template directory with :download:`templatedir/memory-sweep.sh
+<templatedir/memory-sweep.sh>`. By default, it sweeps ``lammps_lprime`` from 32
+to 64 in steps of 2 and submits one single-node job per value.
+
+.. code-block:: bash
+
+   cd docs/32_lammpsACE/templatedir
+   ./memory-sweep.sh
+
+The Hops interactive run script is available at
+:download:`templatedir/lammps_interactive_hops.sh
+<templatedir/lammps_interactive_hops.sh>` and is shown below for reference.
+
+.. literalinclude:: templatedir/lammps_interactive_hops.sh
+   :language: bash
+
+
+.. _LAMMPSProfileKokkosToolsHops:
+
+Profiling with Kokkos Tools
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Scripts are provided to clone and build Kokkos Tools. The steps to do both are
+provided below.
+
+.. code-block:: bash
+
+   # go into the LAMMPS documentation folder
+   cd docs/32_lammpsACE
+
+   # clone Kokkos Tools
+   ./kokkos_tools_clone.sh
+
+   # build Kokkos Tools' Space Time
+   ./kokkos_tools_build_hops.sh
+
+Once built, the command line variable ``is_kokkos_tools`` can be set to ``1``
+for the Hops run script to turn it on. After a successful run, it will output
+additional memory information. An example of this output is shown below.
+
+.. code-block::
+
+   KOKKOS CUDA SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 9019818.8 kB
 
 
 .. _LAMMPSCorrectness:
@@ -475,8 +574,8 @@ Memory Usage
 
 LAMMPS ACE memory usage depends on the selected problem size and on the Kokkos
 backend used for a given system. Memory-usage guidance is currently captured
-through the Kokkos Tools profiling instructions for El Capitan in
-:ref:`LAMMPSProfileKokkosTools`.
+through the Kokkos Tools profiling instructions for El Capitan and Hops in
+:ref:`LAMMPSProfileKokkosTools` and :ref:`LAMMPSProfileKokkosToolsHops`.
 
 .. _LAMMPSMemoryUsageElCapitan:
 

@@ -486,7 +486,10 @@ node count.
 El Capitan - Single Node
 ------------------------
 
-.. note:: Placeholder: insert representative single-node El Capitan results.
+The single-node El Capitan performance results are reported together with the
+memory sweep in :ref:`Mini-EMMemoryUsageElCapitan`. That table varies the element
+count in each dimension and reports both the Mini-EM FOM and the corresponding
+HIP memory usage per MPI rank/GPU.
 
 
 El Capitan - Many Nodes

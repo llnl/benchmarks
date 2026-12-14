@@ -382,7 +382,10 @@ systems:
 El Capitan
 ----------
 
-An example for performing simulations on El Capitan is provided below.
+SPARTA runs on El Capitan use the Flux batch wrapper
+:download:`templatedir/sparta_batch_elcapitan.sh
+<templatedir/sparta_batch_elcapitan.sh>`. An example for performing simulations
+on El Capitan is provided below.
 
 .. code-block:: bash
 
@@ -476,9 +479,8 @@ both are provided below.
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
 it will output additional memory information. An example of this (for
-``L`` equal to 2.0 and ``ppc`` equal to 47) on El Capitan is provided
-below that shows approximately 82.2 GB of memory allocated on each
-GPU.
+``L`` equal to 2.0 and ``ppc`` equal to 47) on Hops is provided below
+that shows approximately 82.2 GB of memory allocated on each GPU.
 
 .. code-block::
 
