@@ -11,9 +11,9 @@ set output 'hops-memory-performance.png'
 # Okabe-Ito green for accessible contrast.
 set style line 1 lc rgb '#009E73' lw 2 pt 7 ps 0.9 dt 1
 
-set title 'SPARTA: Hops Single-Node Memory Usage' font 'DejaVu Sans,18'
+set title 'SPARTA: Hops Single-Rank/GPU Memory Usage' font 'DejaVu Sans,18'
 set xlabel 'Local Grid Size (nloc)'
-set ylabel 'CUDA Memory (GiB)' textcolor rgb '#0b0b0b'
+set ylabel 'CUDA Memory per MPI rank/GPU (GiB)' textcolor rgb '#0b0b0b'
 
 set border lc rgb '#374151'
 set tics textcolor rgb '#374151'
@@ -34,4 +34,4 @@ set rmargin 5
 set bmargin 5
 set tmargin 5
 
-plot 'hops-memory-performance.csv' every ::1 using 1:3 with linespoints ls 1 title 'CUDA Memory (GiB)'
+plot 'hops-memory-performance.csv' every ::1 using 1:3 with linespoints ls 1 title 'CUDA Memory per MPI rank/GPU (GiB)'

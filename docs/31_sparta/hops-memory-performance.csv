@@ -1,4 +1,4 @@
-nloc,FOM (Gparticle-step/s),CUDA Memory (GiB)
+nloc,FOM (Gparticle-step/s),CUDA Memory per MPI rank/GPU (GiB)
 155,13.326,9.205501
 165,13.411,11.129107
 175,13.485,13.409553
