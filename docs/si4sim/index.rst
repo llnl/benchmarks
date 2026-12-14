@@ -30,7 +30,7 @@ Benchmark Overview
    - | MPI/NCCL/RCCL
      | CUDA/HIP
    - PyTorch
- * - MLPerf
+ * - MLPerf Training
    - | MLPerf Training v6.0 Llama 3.1 405B,
      | Proxy for large transformer and
      | MoE model training
@@ -39,6 +39,15 @@ Benchmark Overview
      | (or equivalent)
    - | NVIDIA NeMo,
      | Megatron-Core
+ * - MLPerf Inference
+   - | MLPerf Inference v6.1 Datacenter
+     | GPT-OSS-120B, Proxy for serving
+     | large MoE reasoning models
+   - Python
+   - | ROCm/HIP or CUDA
+     | (or equivalent)
+   - | vLLM or SGLang,
+     | PyTorch
 
 .. _AI4SIMRunRules:
 .. _SI4SIMRunRules:
