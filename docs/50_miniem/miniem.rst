@@ -9,6 +9,7 @@ created by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
 - `Zakari Echo <mailto:zeckert@sandia.gov>`_
+- `James Elliott <mailto:jjellio@sandia.gov>`_
 - `Christian A. Glusa <mailto:caglusa@sandia.gov>`_
 - `Roger P. Pawlowski <mailto:rppawlo@sandia.gov>`_
 - `Joel O. Stevenson <mailto:josteve@sandia.gov>`_
@@ -439,19 +440,26 @@ The table and figure below show single-node El Capitan memory usage as the
 Mini-EM problem size is varied. The data are provided in
 :download:`miniem-memory-performance.csv <miniem-memory-performance.csv>`.
 
+.. note::
+
+   The memory values in this section are for a single MPI rank/GPU, not for the
+   whole compute node.
+
 .. csv-table:: Mini-EM single-node memory and performance on El Capitan
    :file: miniem-memory-performance.csv
    :header-rows: 1
    :align: center
 
 .. figure:: miniem-memory-performance.png
-   :alt: Mini-EM single-node HIP memory usage on El Capitan as elements in each dimension vary.
+   :alt: Mini-EM single-rank/GPU HIP memory usage on El Capitan as elements in each dimension vary.
    :align: center
    :width: 90%
 
-   Mini-EM single-node HIP memory usage on El Capitan as elements in each
+   Mini-EM single-rank/GPU HIP memory usage on El Capitan as elements in each
    dimension vary.
 
+
+.. _Mini-EMMemoryUsageHops:
 
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
@@ -508,19 +516,14 @@ Mini-EM input deck. The data are provided in
 Supplemental Results on Hops
 ============================
 
-Performance results for Hops will be presented here.
+Performance results for Hops will be presented here. Single-node Hops memory and
+problem-size guidance is provided in :ref:`Mini-EMMemoryUsageHops`.
 
 
 Hops - Single Node
 ------------------
 
 .. note:: Placeholder: insert single-node Hops results.
-
-
-Hops - Many Nodes
------------------
-
-.. note:: Placeholder: insert Hops many-node / weak-scaling results.
 
 
 Performance Projection
