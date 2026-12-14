@@ -9,6 +9,7 @@ KOKKOS-LAMMPS (see [KOKKOS-LAMMPS]_). The content herein was created
 by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
+- `James Elliott <mailto:jjellio@sandia.gov>`_
 - `Stan Moore <mailto:stamoor@sandia.gov>`_
 
 This material is based upon work supported by the Sandia National
@@ -493,10 +494,26 @@ El Capitan - Single Node Memory and Problem Size
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
+The table and figure below show single-node Hops CUDA memory usage as the LAMMPS
+ACE ``Lprime`` problem-size parameter is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
+
 .. note::
 
-   This section will be updated with single-node Hops data showing how LAMMPS
-   ACE memory usage and performance vary with problem size.
+   The memory values in this section are from the Kokkos Tools ``KOKKOS CUDA
+   SPACE`` report for a single MPI rank/GPU, not for the whole compute node.
+
+.. csv-table:: LAMMPS ACE single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: LAMMPS ACE single-rank/GPU CUDA memory usage on Hops as Lprime varies.
+   :align: center
+   :width: 90%
+
+   LAMMPS ACE single-rank/GPU CUDA memory usage on Hops as ``Lprime`` varies.
 
 
 .. _LAMMPSResults:
@@ -516,12 +533,10 @@ Single-node results from LAMMPS are provided on the following systems:
 * Commodity Technology System 2 (CTS-2) GPU system Hops (see
   :ref:`ResultsLammpsHops`)
 
-Multi-node results for LAMMPS are provided on the following system(s):
+Multi-node results for LAMMPS are provided on the following system:
 
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see
   :ref:`ResultsLammpsScaleATS4`)
-* Commodity Technology System 2 (CTS-2) GPU system Hops (see
-  :ref:`ResultsLammpsScaleHops`)
 
 
 .. _LAMMPSComputeFOM:
@@ -615,27 +630,17 @@ Supplemental Results on Hops
 ============================
 
 LAMMPS ACE performance data on Hops (CTS-2 with NVIDIA H100 GPUs) is provided as
-follows.
+follows. Single-node Hops memory and problem-size guidance is provided in
+:ref:`LAMMPSMemoryUsageHops`.
 
 .. _ResultsLammpsHops:
 
 Hops - Single Node
 ------------------
 
-.. note::
-
-   Single-node Hops results showing memory and problem-size variations are
-   forthcoming. See :ref:`LAMMPSMemoryUsageHops`.
-
-
-.. _ResultsLammpsScaleHops:
-
-Hops - Many Nodes
------------------
-
-.. note::
-
-   Hops weak-scaling trend data are forthcoming.
+The single-node Hops performance results are reported together with the memory
+sweep in :ref:`LAMMPSMemoryUsageHops`. That table varies ``Lprime`` and reports
+both the LAMMPS ACE FOM and the corresponding memory usage per MPI rank/GPU.
 
 
 Performance Projection
@@ -644,7 +649,8 @@ Performance Projection
 Use the system-specific memory guidance and baseline results above to select
 LAMMPS ACE problem sizes that use the available node memory while completing the
 benchmark run successfully. The El Capitan results can be used to project ATS-4
-scalable-unit performance.
+scalable-unit performance; the Hops single-node memory/performance sweep can be
+used to select CTS-2 GPU problem sizes.
 
 
 References
