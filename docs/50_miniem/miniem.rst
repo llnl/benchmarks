@@ -158,11 +158,13 @@ parameters are highlighted below for reference.
 System Information
 ==================
 
-The platforms utilized for ATS-6 benchmarking activities will be listed and
-described here.
+The platforms utilized for benchmarking activities are listed and described
+below.
 
-- Advanced Technology System 4 (ATS-4), also known as El Capitan (placeholder)
-- CTS-2 GPU system Hops (placeholder)
+* Advanced Technology System 4 (ATS-4), also known as El Capitan (see
+  :ref:`ElCapitanSystemDescription`)
+* Commodity Technology System 2 (CTS-2) GPU system Hops (see
+  :ref:`HopsSystemDescription`)
 
 
 Building
@@ -300,6 +302,49 @@ The provided environment log demonstrates this setup using GCC 12.3.0, CUDA
 CMake, Ninja, HDF5, parallel NetCDF, NetCDF-C, OpenBLAS, ccache, and GoogleTest.
 
 
+Kokkos Tools Memory Profiling
+-----------------------------
+
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. Mini-EM provides helper scripts to clone and
+build Kokkos Tools with the Mini-EM runtime environments used for El Capitan and
+Hops. Kokkos Tools should be built separately for each application environment.
+
+The source clone helper can be downloaded from
+:download:`kokkos_tools_clone.sh <kokkos_tools_clone.sh>`.
+
+.. literalinclude:: kokkos_tools_clone.sh
+   :language: sh
+
+After cloning Kokkos Tools and before building the Space Time Stack, manually
+enable MPI support in ``kokkos-tools/profiling/space-time-stack/Makefile`` as
+described in :ref:`KokkosToolsMemoryProfiling`.
+
+The El Capitan Kokkos Tools build wrapper can be downloaded from
+:download:`kokkos_tools_build_elcapitan.sh <kokkos_tools_build_elcapitan.sh>`.
+It sources the generated Mini-EM ``load-jje-env.sh`` runtime environment by
+default; set ``MINIEM_ENV_SCRIPT`` to override that path.
+
+.. literalinclude:: kokkos_tools_build_elcapitan.sh
+   :language: bash
+
+The Hops Kokkos Tools build wrapper can be downloaded from
+:download:`kokkos_tools_build_hops.sh <kokkos_tools_build_hops.sh>`. It sources
+``load-env-spack-2026-07.sh -c`` before building the Space Time Stack.
+
+.. literalinclude:: kokkos_tools_build_hops.sh
+   :language: bash
+
+The following environment helpers set ``KOKKOS_TOOLS_LIBS`` to the Mini-EM-local
+Space Time Stack build for El Capitan and Hops, respectively.
+
+.. literalinclude:: kokkos_tools_env_elcapitan.sh
+   :language: bash
+
+.. literalinclude:: kokkos_tools_env_hops.sh
+   :language: bash
+
+
 Running
 =======
 
@@ -333,6 +378,10 @@ The run helper can be downloaded from :download:`interactive.sh
 runtime variables, computes the MPI rank count as four ranks per node, weak-scales
 the element count by ``nodes^(1/3)``, and launches ``PanzerMiniEM_BlockPrec.exe``
 with the benchmark input deck.
+To collect Kokkos Tools memory data, uncomment or otherwise set the
+``KOKKOS_TOOLS_LIBS`` line in this script so that it points to the Mini-EM-local
+``kp_space_time_stack.so`` built using the instructions in
+:ref:`KokkosToolsMemoryProfiling`.
 
 .. literalinclude:: interactive.sh
    :language: bash
@@ -381,7 +430,53 @@ and writes a CSV with FOM normalized to G-cell-steps per second per node.
 Hops
 ----
 
-.. note:: Placeholder: add the Hops run instructions for Mini-EM.
+The Hops run workflow uses SLURM and launches Mini-EM with ``mpiexec``. The key
+scripts are provided below for reference and download.
+
+The top-level Hops memory/performance sweep script submits one or more SLURM jobs
+for one or more base element counts. It can be downloaded from
+:download:`memory-sweep-hops.sh <memory-sweep-hops.sh>`.
+
+.. literalinclude:: memory-sweep-hops.sh
+   :language: bash
+
+The SLURM retry wrapper can be downloaded from :download:`job-with-retry-hops.sh
+<job-with-retry-hops.sh>`. It creates a per-case retry directory, copies the XML
+inputs and run helper into that directory, symlinks the Mini-EM executable, and
+runs the case.
+
+.. literalinclude:: job-with-retry-hops.sh
+   :language: bash
+
+The Hops run helper can be downloaded from :download:`interactive-hops.sh
+<interactive-hops.sh>`. It loads the documented Hops CUDA environment, sets the
+MPI rank count to four ranks per node, weak-scales the element count by
+``nodes^(1/3)``, and launches ``PanzerMiniEM_BlockPrec.exe`` with ``mpiexec``.
+It sets ``KOKKOS_TOOLS_LIBS`` by default to the Mini-EM-local Space Time Stack
+path used for the Hops memory/performance sweep; override or unset this variable
+if a different Kokkos Tools build should be used.
+
+.. literalinclude:: interactive-hops.sh
+   :language: bash
+
+The Hops run directory must contain ``PanzerMiniEM_BlockPrec.exe`` or a symlink
+to the installed executable, plus the runtime XML files used by the benchmark.
+The checked-in scripts expect the same XML files listed in the El Capitan run
+workflow, including ``maxwell-large.xml``, ``solverMueLu.xml``, and
+``solverMueLuCuda.xml``.
+
+For the Hops single-node memory/performance sweep, run the following from the run
+directory.
+
+.. code-block:: bash
+
+   MINIEM_ELEMENTS_LIST="64 $(seq 96 128)" MINIEM_NODE_LIST="1" ./memory-sweep-hops.sh
+
+Each submitted job creates a directory named with the node count, base element
+count, SLURM job id, timestamp, and retry number, for example
+``retry-N0001-E124-S<slurmid>-T00-D<timestamp>-R<random>``. The Mini-EM stdout
+and stderr files in those directories contain the FOM block described in
+:ref:`Mini-EMFigureOfMerit`.
 
 
 Validation
@@ -464,7 +559,28 @@ Mini-EM problem size is varied. The data are provided in
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
-.. note:: Placeholder: insert single-node Hops memory and problem-size notes.
+The table and figure below show single-node Hops CUDA memory usage as the Mini-EM
+problem size is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
+
+.. note::
+
+   The memory values in this section are from the Kokkos Tools ``KOKKOS CUDA
+   SPACE`` report described in :ref:`KokkosToolsMemoryProfiling`, not for the
+   whole compute node. Only completed ``mpiexec`` runs are included in the table.
+
+.. csv-table:: Mini-EM single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: Mini-EM single-rank/GPU CUDA memory usage on Hops as elements in each dimension vary.
+   :align: center
+   :width: 90%
+
+   Mini-EM single-rank/GPU CUDA memory usage on Hops as elements in each
+   dimension vary.
 
 
 Baseline on El Capitan
@@ -486,7 +602,10 @@ node count.
 El Capitan - Single Node
 ------------------------
 
-.. note:: Placeholder: insert representative single-node El Capitan results.
+The single-node El Capitan performance results are reported together with the
+memory sweep in :ref:`Mini-EMMemoryUsageElCapitan`. That table varies the element
+count in each dimension and reports both the Mini-EM FOM and the corresponding
+HIP memory usage per MPI rank/GPU.
 
 
 El Capitan - Many Nodes
@@ -516,23 +635,39 @@ Mini-EM input deck. The data are provided in
 Supplemental Results on Hops
 ============================
 
-Performance results for Hops will be presented here. Single-node Hops memory and
-problem-size guidance is provided in :ref:`Mini-EMMemoryUsageHops`.
+Single-node Hops performance results are reported together with the memory sweep
+in :ref:`Mini-EMMemoryUsageHops`.
 
 
 Hops - Single Node
 ------------------
 
-.. note:: Placeholder: insert single-node Hops results.
+The single-node Hops performance results are reported together with the memory
+sweep in :ref:`Mini-EMMemoryUsageHops`. That table varies the element count in
+each dimension and reports both the Mini-EM FOM and the corresponding CUDA memory
+usage per MPI rank/GPU.
 
 
 Performance Projection
 ======================
 
 For a target system, vendors should select the Mini-EM element count so that the
-benchmark uses at least half of the available memory on the primary compute
-engine. On GPU systems, this target applies to GPU memory; on CPU-only systems,
-this target applies to the relevant CPU memory available to the computation.
+benchmark uses greater than or equal to 50% of the available memory on the
+primary compute engine. On GPU systems, this target applies to GPU memory; on
+CPU-only systems, this target applies to the relevant CPU memory available to the
+computation.
+
+First, scale the problem size on a single node by varying the number of elements
+while keeping the ``X Elements``, ``Y Elements``, and ``Z Elements`` values equal.
+Then, weak-scale from a single node to an arbitrary number of nodes by scaling the
+base element count by the cube root of the node count. The run scripts implement
+this scaling as follows.
+
+.. code-block:: bash
+
+   export MINIEM_ELEMENTS=$(awk -v foo="${MINIEM_ELEMENTS}" -v bar="${MINIEM_NUM_NODES}" 'BEGIN {
+       print int(foo * exp(log(bar) / 3))
+   }')
 
 Mini-EM throughput generally improves as the problem size increases, so it is
 valuable to run the largest problem that is practical. However, the selected

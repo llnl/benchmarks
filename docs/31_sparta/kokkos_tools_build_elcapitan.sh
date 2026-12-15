@@ -23,10 +23,9 @@ hostname
 uptime
 lscpu
 
-# clean and reset source
+# clean source but preserve the manual Space Time Stack Makefile MPI edit
 pushd "${dir_src}"
 git clean -fdx
-git reset --hard
 popd
 
 # create build directory

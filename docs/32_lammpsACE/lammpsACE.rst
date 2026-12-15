@@ -52,7 +52,7 @@ changes are made to LAMMPS).
 
 
 This problem runs an ACE (atomic cluster expansion) machine-learned
-potential for a copper crystal using a face-entered cubic (fcc)
+potential for a copper crystal using a face-centered cubic (fcc)
 lattice at 300 K. Please refer to [pace-site]_ and [pace-article]_ for
 more information.
 
@@ -151,7 +151,7 @@ These parameters are described below.
    the problem.
 
 ``nscale``
-   This parameters facilitates weak scaling the problem, i.e., it
+   This parameter facilitates weak scaling the problem, i.e., it
    increases the problem size based on the number of nodes. Set it to
    the number of nodes for weak scaling.
 
@@ -276,6 +276,8 @@ how to build LAMMPS for the following systems:
 * Generic (see :ref:`BuildLammpsGeneric`)
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see
   :ref:`BuildLammpsATS4`)
+* Commodity Technology System 2 (CTS-2) with 4x Nvidia H100 GPUs, also known as
+  Hops (see :ref:`BuildLammpsHops`)
 
 
 .. _BuildLammpsGeneric:
@@ -309,6 +311,27 @@ reference.
    :language: bash
 
 
+.. _BuildLammpsHops:
+
+Hops
+----
+
+Instructions for building on Hops are provided below. These instructions assume
+this repository has been cloned and that the current working directory is at the
+top level of this repository.
+
+.. code-block:: bash
+
+   cd docs/32_lammpsACE
+   ./lammps_build_hops.sh
+
+The script discussed above is :download:`lammps_build_hops.sh
+<lammps_build_hops.sh>` and is produced below for convenience and reference.
+
+.. literalinclude:: lammps_build_hops.sh
+   :language: bash
+
+
 Running
 =======
 
@@ -317,6 +340,9 @@ systems:
 
 * Advanced Technology System 4 (ATS-4), also known as El Capitan (see :ref:`LAMMPSRunATS4`)
   * Profiling with Kokkos Tools on El Capitan (see :ref:`LAMMPSProfileKokkosTools`)
+* Commodity Technology System 2 (CTS-2) with 4x Nvidia H100 GPUs, also known as
+  Hops (see :ref:`LAMMPSRunHops`)
+  * Profiling with Kokkos Tools on Hops (see :ref:`LAMMPSProfileKokkosToolsHops`)
 
 
 .. _LAMMPSRunATS4:
@@ -324,12 +350,10 @@ systems:
 El Capitan
 ----------
 
-.. note::
-
-   This section will be updated with some more content soon.
-
-An example for performing simulations on El Capitan is
-provided below.
+LAMMPS ACE runs on El Capitan use the Flux batch wrapper
+:download:`templatedir/lammps_batch_elcapitan.sh
+<templatedir/lammps_batch_elcapitan.sh>`. An example for performing simulations
+on El Capitan is provided below.
 
 .. code-block:: bash
 
@@ -339,11 +363,14 @@ provided below.
    # next, go into the run folder
    cd useful
 
+   # create links to the LAMMPS executable, environment, and ACE potential
+   ./lammps_ln.sh
+
    # submit job and set parameters on command line if desired
-   #   this example sets L (aka lammps_len) to 64
+   #   this example sets Lprime (aka lammps_lprime) to 64
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   lammps_len=64 is_kokkos_tools=1 flux batch --nodes=1 lammps_batch_elcapitan.sh
+   lammps_lprime=64 is_kokkos_tools=1 flux batch --nodes=1 lammps_batch_elcapitan.sh
 
 
 .. _LAMMPSProfileKokkosTools:
@@ -351,8 +378,10 @@ provided below.
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. LAMMPS ACE provides helper scripts to clone
+and build Kokkos Tools with the LAMMPS ACE environment. The steps for
+El Capitan are provided below.
 
 .. code-block:: bash
 
@@ -362,20 +391,100 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_elcapitan.sh
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 64) on El Capitan is provided below that shows
-approximately 99.6 GB of memory allocated on each GPU.
+it will output additional memory information in the format described in
+:ref:`KokkosToolsMemoryProfiling`.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS HIP SPACE:
    ===================
    MAX MEMORY ALLOCATED: 99615719.6 kB
+   MPI RANK WITH MAX MEMORY: 0
+
+
+.. _LAMMPSRunHops:
+
+Hops
+----
+
+An example for performing simulations on Hops is provided below.
+
+.. code-block:: bash
+
+   # first, copy templatedir into something useful
+   cp -a templatedir useful
+
+   # next, go into the run folder
+   cd useful
+
+   # create links to the LAMMPS executable, Hops environment, and ACE potential
+   ./lammps_ln.sh
+
+   # submit job and set parameters on command line if desired
+   #   this example sets Lprime (aka lammps_lprime) to 64
+   #   this example turns on Kokkos Tools profiling (aka is_kokkos_tools)
+   #   this example runs on 1 node through the script's SBATCH defaults
+   lammps_lprime=64 is_kokkos_tools=1 sbatch ./lammps_interactive_hops.sh
+
+The Hops problem-size sweep used for the Hops memory/performance data can be run
+from the template directory with :download:`templatedir/memory-sweep.sh
+<templatedir/memory-sweep.sh>`. By default, it sweeps ``lammps_lprime`` from 32
+to 64 in steps of 2 and submits one single-node job per value.
+
+.. code-block:: bash
+
+   cd docs/32_lammpsACE/templatedir
+   ./memory-sweep.sh
+
+The Hops interactive run script is available at
+:download:`templatedir/lammps_interactive_hops.sh
+<templatedir/lammps_interactive_hops.sh>` and is shown below for reference.
+
+.. literalinclude:: templatedir/lammps_interactive_hops.sh
+   :language: bash
+
+
+.. _LAMMPSProfileKokkosToolsHops:
+
+Profiling with Kokkos Tools
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. LAMMPS ACE provides helper scripts to clone
+and build Kokkos Tools with the LAMMPS ACE environment. The steps for Hops are
+provided below.
+
+.. code-block:: bash
+
+   # go into the LAMMPS documentation folder
+   cd docs/32_lammpsACE
+
+   # clone Kokkos Tools
+   ./kokkos_tools_clone.sh
+
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
+   # build Kokkos Tools' Space Time
+   ./kokkos_tools_build_hops.sh
+
+Once built, the command line variable ``is_kokkos_tools`` can be set to ``1``
+for the Hops run script to turn it on. After a successful run, it will output
+additional memory information in the format described in
+:ref:`KokkosToolsMemoryProfiling`.
+
+.. code-block:: text
+
+   KOKKOS CUDA SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 9019818.8 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _LAMMPSCorrectness:
@@ -475,8 +584,8 @@ Memory Usage
 
 LAMMPS ACE memory usage depends on the selected problem size and on the Kokkos
 backend used for a given system. Memory-usage guidance is currently captured
-through the Kokkos Tools profiling instructions for El Capitan in
-:ref:`LAMMPSProfileKokkosTools`.
+through the Kokkos Tools profiling instructions for El Capitan and Hops in
+:ref:`LAMMPSProfileKokkosTools` and :ref:`LAMMPSProfileKokkosToolsHops`.
 
 .. _LAMMPSMemoryUsageElCapitan:
 
@@ -605,6 +714,9 @@ El Capitan - Many Nodes
 
 The weak-scaling data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
+These data use ``Lprime = 64`` as the single-node base problem size, set
+``nscale`` equal to the number of nodes in each run, and leave
+``pacechunksize`` at the benchmark input deck default.
 
 .. csv-table:: LAMMPS ACE weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
@@ -665,7 +777,7 @@ References
 .. [lammps-site] LAMMPS Developers, 'LAMMPS Molecular Dynamics Simulator', 2026.
                  [Online]. Available: https://lammps.org. [Accessed: 15- Feb- 2026]
 .. [lammps-build] LAMMPS Developers, 'LAMMPS Documentation', 2026.
-                 [Online]. Available: https://dics.lammps.org/Manual.html.
+                 [Online]. Available: https://docs.lammps.org/Manual.html.
                  [Accessed: 15- Feb- 2026]
 .. [pace-site] LAMMPS Developers, 'pair_style pace command - LAMMPS Documentation', 2026.
                [Online]. Available: https://docs.lammps.org/pair_pace.html#description
