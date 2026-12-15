@@ -716,8 +716,9 @@ Performance Projection
 
 Use the system-specific memory guidance and baseline weak-scaling results above
 to select SPARTA problem sizes that use the available memory while completing the
-benchmark run successfully. For the final at-scale runs, SPARTA should use more
-than 50% of the available memory on the primary compute resource. On GPU systems,
+benchmark run successfully. For the final at-scale runs, SPARTA should use
+greater than or equal to 50% of the available memory on the primary compute
+resource. On GPU systems,
 this target applies to GPU memory; on CPU-only systems, this target applies to
 the relevant CPU memory available to the computation.
 
