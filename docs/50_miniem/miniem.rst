@@ -381,7 +381,50 @@ and writes a CSV with FOM normalized to G-cell-steps per second per node.
 Hops
 ----
 
-.. note:: Placeholder: add the Hops run instructions for Mini-EM.
+The Hops run workflow uses SLURM and launches Mini-EM with ``mpiexec``. The key
+scripts are provided below for reference and download.
+
+The top-level Hops memory/performance sweep script submits one or more SLURM jobs
+for one or more base element counts. It can be downloaded from
+:download:`memory-sweep-hops.sh <memory-sweep-hops.sh>`.
+
+.. literalinclude:: memory-sweep-hops.sh
+   :language: bash
+
+The SLURM retry wrapper can be downloaded from :download:`job-with-retry-hops.sh
+<job-with-retry-hops.sh>`. It creates a per-case retry directory, copies the XML
+inputs and run helper into that directory, symlinks the Mini-EM executable, and
+runs the case.
+
+.. literalinclude:: job-with-retry-hops.sh
+   :language: bash
+
+The Hops run helper can be downloaded from :download:`interactive-hops.sh
+<interactive-hops.sh>`. It loads the documented Hops CUDA environment, sets the
+MPI rank count to four ranks per node, weak-scales the element count by
+``nodes^(1/3)``, and launches ``PanzerMiniEM_BlockPrec.exe`` with ``mpiexec``.
+
+.. literalinclude:: interactive-hops.sh
+   :language: bash
+
+The Hops run directory must contain ``PanzerMiniEM_BlockPrec.exe`` or a symlink
+to the installed executable, plus the runtime XML files used by the benchmark.
+The checked-in scripts expect the same XML files listed in the El Capitan run
+workflow, including ``maxwell-large.xml``, ``solverMueLu.xml``, and
+``solverMueLuCuda.xml``.
+
+For the Hops single-node memory/performance sweep, run the following from the run
+directory.
+
+.. code-block:: bash
+
+   MINIEM_ELEMENTS_LIST="64 $(seq 96 128)" MINIEM_NODE_LIST="1" ./memory-sweep-hops.sh
+
+Each submitted job creates a directory named with the node count, base element
+count, SLURM job id, timestamp, and retry number, for example
+``retry-N0001-E124-S<slurmid>-T00-D<timestamp>-R<random>``. The Mini-EM stdout
+and stderr files in those directories contain the FOM block described in
+:ref:`Mini-EMFigureOfMerit`.
 
 
 Validation
