@@ -160,7 +160,7 @@ provided below.
    the problem on a single node.
 
 ``nscale``
-   This parameters facilitates weak scaling the problem, i.e., it
+   This parameter facilitates weak scaling the problem, i.e., it
    increases the problem size based on the number of nodes. Set it to
    the number of nodes for weak scaling.
 
@@ -386,10 +386,10 @@ on El Capitan is provided below.
    cd useful
 
    # submit job and set parameters on command line if desired
-   #   this example sets nloc (aka sparta_nloc) to 355
+   #   this example sets nloc (aka sparta_nloc) to 305
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   sparta_nloc=355 is_kokkos_tools=1 flux batch --nodes=1 sparta_batch_elcapitan.sh
+   sparta_nloc=305 is_kokkos_tools=1 flux batch --nodes=1 sparta_batch_elcapitan.sh
 
 
 .. _SPARTAProfileKokkosToolsElCapitan:
@@ -413,9 +413,8 @@ both are provided below.
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this on
-El Capitan is provided below that shows approximately 82.2 GB of memory
-allocated on each GPU.
+it will output additional memory information. An example of the Kokkos Tools
+memory report format on El Capitan is provided below.
 
 .. code-block::
 
@@ -440,10 +439,10 @@ An example for performing simulations on Hops is provided below.
    cd useful
 
    # submit job and set parameters on command line if desired
-   #   this example sets nloc (aka sparta_nloc) to 355
+   #   this example sets nloc (aka sparta_nloc) to 305
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   sparta_nloc=355 is_kokkos_tools=1 sbatch --nodes=1 sparta_batch_hops.sh
+   sparta_nloc=305 is_kokkos_tools=1 sbatch --nodes=1 sparta_batch_hops.sh
 
 
 .. _SPARTAProfileKokkosToolsHops:
@@ -467,9 +466,8 @@ both are provided below.
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this on Hops
-is provided below that shows approximately 82.2 GB of memory allocated on
-each GPU.
+it will output additional memory information. An example of the Kokkos Tools
+memory report format on Hops is provided below.
 
 .. code-block::
 

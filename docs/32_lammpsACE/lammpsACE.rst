@@ -151,7 +151,7 @@ These parameters are described below.
    the problem.
 
 ``nscale``
-   This parameters facilitates weak scaling the problem, i.e., it
+   This parameter facilitates weak scaling the problem, i.e., it
    increases the problem size based on the number of nodes. Set it to
    the number of nodes for weak scaling.
 
