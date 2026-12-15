@@ -302,6 +302,49 @@ The provided environment log demonstrates this setup using GCC 12.3.0, CUDA
 CMake, Ninja, HDF5, parallel NetCDF, NetCDF-C, OpenBLAS, ccache, and GoogleTest.
 
 
+Kokkos Tools Memory Profiling
+-----------------------------
+
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. Mini-EM provides helper scripts to clone and
+build Kokkos Tools with the Mini-EM runtime environments used for El Capitan and
+Hops. Kokkos Tools should be built separately for each application environment.
+
+The source clone helper can be downloaded from
+:download:`kokkos_tools_clone.sh <kokkos_tools_clone.sh>`.
+
+.. literalinclude:: kokkos_tools_clone.sh
+   :language: sh
+
+After cloning Kokkos Tools and before building the Space Time Stack, manually
+enable MPI support in ``kokkos-tools/profiling/space-time-stack/Makefile`` as
+described in :ref:`KokkosToolsMemoryProfiling`.
+
+The El Capitan Kokkos Tools build wrapper can be downloaded from
+:download:`kokkos_tools_build_elcapitan.sh <kokkos_tools_build_elcapitan.sh>`.
+It sources the generated Mini-EM ``load-jje-env.sh`` runtime environment by
+default; set ``MINIEM_ENV_SCRIPT`` to override that path.
+
+.. literalinclude:: kokkos_tools_build_elcapitan.sh
+   :language: bash
+
+The Hops Kokkos Tools build wrapper can be downloaded from
+:download:`kokkos_tools_build_hops.sh <kokkos_tools_build_hops.sh>`. It sources
+``load-env-spack-2026-07.sh -c`` before building the Space Time Stack.
+
+.. literalinclude:: kokkos_tools_build_hops.sh
+   :language: bash
+
+The following environment helpers set ``KOKKOS_TOOLS_LIBS`` to the Mini-EM-local
+Space Time Stack build for El Capitan and Hops, respectively.
+
+.. literalinclude:: kokkos_tools_env_elcapitan.sh
+   :language: bash
+
+.. literalinclude:: kokkos_tools_env_hops.sh
+   :language: bash
+
+
 Running
 =======
 
@@ -335,6 +378,10 @@ The run helper can be downloaded from :download:`interactive.sh
 runtime variables, computes the MPI rank count as four ranks per node, weak-scales
 the element count by ``nodes^(1/3)``, and launches ``PanzerMiniEM_BlockPrec.exe``
 with the benchmark input deck.
+To collect Kokkos Tools memory data, uncomment or otherwise set the
+``KOKKOS_TOOLS_LIBS`` line in this script so that it points to the Mini-EM-local
+``kp_space_time_stack.so`` built using the instructions in
+:ref:`KokkosToolsMemoryProfiling`.
 
 .. literalinclude:: interactive.sh
    :language: bash
@@ -405,6 +452,9 @@ The Hops run helper can be downloaded from :download:`interactive-hops.sh
 <interactive-hops.sh>`. It loads the documented Hops CUDA environment, sets the
 MPI rank count to four ranks per node, weak-scales the element count by
 ``nodes^(1/3)``, and launches ``PanzerMiniEM_BlockPrec.exe`` with ``mpiexec``.
+It sets ``KOKKOS_TOOLS_LIBS`` by default to the Mini-EM-local Space Time Stack
+path used for the Hops memory/performance sweep; override or unset this variable
+if a different Kokkos Tools build should be used.
 
 .. literalinclude:: interactive-hops.sh
    :language: bash
@@ -516,8 +566,8 @@ problem size is varied. The data are provided in
 .. note::
 
    The memory values in this section are from the Kokkos Tools ``KOKKOS CUDA
-   SPACE`` report for a single MPI rank/GPU, not for the whole compute node.
-   Only completed ``mpiexec`` runs are included in the table.
+   SPACE`` report described in :ref:`KokkosToolsMemoryProfiling`, not for the
+   whole compute node. Only completed ``mpiexec`` runs are included in the table.
 
 .. csv-table:: Mini-EM single-node memory and performance on Hops
    :file: hops-memory-performance.csv

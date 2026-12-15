@@ -392,13 +392,63 @@ on El Capitan is provided below.
    sparta_nloc=305 is_kokkos_tools=1 flux batch --nodes=1 sparta_batch_elcapitan.sh
 
 
+.. _KokkosToolsMemoryProfiling:
+
+Kokkos Tools Memory Profiling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SPARTA, LAMMPS ACE, and Mini-EM use the Kokkos Tools Space Time Stack to
+collect GPU memory high-water marks for memory/performance sweeps. Kokkos Tools
+must be built in the environment used by the target application so that the tool
+is ABI-compatible with the application, MPI, and GPU backend.
+
+The Space Time Stack is built as a shared object named
+``kp_space_time_stack.so``. At runtime, Kokkos loads it through the
+``KOKKOS_TOOLS_LIBS`` environment variable. The benchmark run scripts provide an
+``is_kokkos_tools`` switch where applicable; when set to ``1``, the script
+sources the corresponding ``kokkos_tools_env_*.sh`` helper, which sets
+``KOKKOS_TOOLS_LIBS`` to the application-local Space Time Stack build.
+
+After cloning Kokkos Tools and before building the Space Time Stack, manually
+enable MPI support in ``kokkos-tools/profiling/space-time-stack/Makefile`` by
+setting the MPI flag as follows.
+
+.. code-block:: make
+
+   CXXFLAGS += -DUSE_MPI=1
+
+This allows the memory report to reduce across MPI ranks and print the rank with
+the maximum allocation. The value reported as ``MAX MEMORY ALLOCATED`` is the
+maximum allocation observed for one MPI rank/GPU in that Kokkos memory space; it
+is not the sum across all ranks and is not whole-node memory.
+
+Example output for HIP and CUDA runs is shown below. Use the ``KOKKOS HIP
+SPACE`` value for El Capitan and the ``KOKKOS CUDA SPACE`` value for Hops.
+
+.. code-block:: text
+
+   KOKKOS HIP SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
+
+.. code-block:: text
+
+   KOKKOS CUDA SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
+
+
 .. _SPARTAProfileKokkosToolsElCapitan:
 
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. SPARTA provides helper scripts to clone and
+build Kokkos Tools with the SPARTA environment. The steps for El Capitan are
+provided below.
 
 .. code-block:: bash
 
@@ -408,6 +458,8 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_elcapitan.sh
 
@@ -416,11 +468,12 @@ to ``1`` for the batch script to turn it on. After a successful run,
 it will output additional memory information. An example of the Kokkos Tools
 memory report format on El Capitan is provided below.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS HIP SPACE:
    ===================
    MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _SPARTARunCTS2GPU:
@@ -450,8 +503,10 @@ An example for performing simulations on Hops is provided below.
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. SPARTA provides helper scripts to clone and
+build Kokkos Tools with the SPARTA environment. The steps for Hops are provided
+below.
 
 .. code-block:: bash
 
@@ -461,6 +516,8 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_hops.sh
 
@@ -469,11 +526,12 @@ to ``1`` for the batch script to turn it on. After a successful run,
 it will output additional memory information. An example of the Kokkos Tools
 memory report format on Hops is provided below.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS CUDA SPACE:
    ===================
    MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _SPARTACorrectness:

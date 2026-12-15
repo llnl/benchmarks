@@ -378,8 +378,10 @@ on El Capitan is provided below.
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. LAMMPS ACE provides helper scripts to clone
+and build Kokkos Tools with the LAMMPS ACE environment. The steps for
+El Capitan are provided below.
 
 .. code-block:: bash
 
@@ -389,20 +391,22 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_elcapitan.sh
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 64) on El Capitan is provided below that shows
-approximately 99.6 GB of memory allocated on each GPU.
+it will output additional memory information in the format described in
+:ref:`KokkosToolsMemoryProfiling`.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS HIP SPACE:
    ===================
    MAX MEMORY ALLOCATED: 99615719.6 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _LAMMPSRunHops:
@@ -452,7 +456,9 @@ The Hops interactive run script is available at
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do both are
+The general Kokkos Tools memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. LAMMPS ACE provides helper scripts to clone
+and build Kokkos Tools with the LAMMPS ACE environment. The steps for Hops are
 provided below.
 
 .. code-block:: bash
@@ -463,18 +469,22 @@ provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_hops.sh
 
 Once built, the command line variable ``is_kokkos_tools`` can be set to ``1``
 for the Hops run script to turn it on. After a successful run, it will output
-additional memory information. An example of this output is shown below.
+additional memory information in the format described in
+:ref:`KokkosToolsMemoryProfiling`.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS CUDA SPACE:
    ===================
    MAX MEMORY ALLOCATED: 9019818.8 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _LAMMPSCorrectness:
