@@ -507,7 +507,28 @@ Mini-EM problem size is varied. The data are provided in
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
-.. note:: Placeholder: insert single-node Hops memory and problem-size notes.
+The table and figure below show single-node Hops CUDA memory usage as the Mini-EM
+problem size is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
+
+.. note::
+
+   The memory values in this section are from the Kokkos Tools ``KOKKOS CUDA
+   SPACE`` report for a single MPI rank/GPU, not for the whole compute node.
+   Only completed ``mpiexec`` runs are included in the table.
+
+.. csv-table:: Mini-EM single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: Mini-EM single-rank/GPU CUDA memory usage on Hops as elements in each dimension vary.
+   :align: center
+   :width: 90%
+
+   Mini-EM single-rank/GPU CUDA memory usage on Hops as elements in each
+   dimension vary.
 
 
 Baseline on El Capitan
@@ -562,23 +583,39 @@ Mini-EM input deck. The data are provided in
 Supplemental Results on Hops
 ============================
 
-Performance results for Hops will be presented here. Single-node Hops memory and
-problem-size guidance is provided in :ref:`Mini-EMMemoryUsageHops`.
+Single-node Hops performance results are reported together with the memory sweep
+in :ref:`Mini-EMMemoryUsageHops`.
 
 
 Hops - Single Node
 ------------------
 
-.. note:: Placeholder: insert single-node Hops results.
+The single-node Hops performance results are reported together with the memory
+sweep in :ref:`Mini-EMMemoryUsageHops`. That table varies the element count in
+each dimension and reports both the Mini-EM FOM and the corresponding CUDA memory
+usage per MPI rank/GPU.
 
 
 Performance Projection
 ======================
 
 For a target system, vendors should select the Mini-EM element count so that the
-benchmark uses at least half of the available memory on the primary compute
-engine. On GPU systems, this target applies to GPU memory; on CPU-only systems,
-this target applies to the relevant CPU memory available to the computation.
+benchmark uses greater than or equal to 50% of the available memory on the
+primary compute engine. On GPU systems, this target applies to GPU memory; on
+CPU-only systems, this target applies to the relevant CPU memory available to the
+computation.
+
+First, scale the problem size on a single node by varying the number of elements
+while keeping the ``X Elements``, ``Y Elements``, and ``Z Elements`` values equal.
+Then, weak-scale from a single node to an arbitrary number of nodes by scaling the
+base element count by the cube root of the node count. The run scripts implement
+this scaling as follows.
+
+.. code-block:: bash
+
+   export MINIEM_ELEMENTS=$(awk -v foo="${MINIEM_ELEMENTS}" -v bar="${MINIEM_NUM_NODES}" 'BEGIN {
+       print int(foo * exp(log(bar) / 3))
+   }')
 
 Mini-EM throughput generally improves as the problem size increases, so it is
 valuable to run the largest problem that is practical. However, the selected
