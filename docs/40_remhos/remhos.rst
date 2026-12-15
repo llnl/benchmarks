@@ -2,16 +2,13 @@
 Remhos
 ******
 
-Documentation for Remhos (REMap High-Order Solver).
-
-https://github.com/CEED/Remhos
-
-.. note:: For any questions about ATS-6 ModSim benchmarks, please contact ATS6-ModSim-benchmarks <ats6-modsim-benchmarks@llnl.gov>.
-
 Purpose
 =======
 
-Remhos serves as a proxy-app for the advection-based remap methods used in LLNL's MARBL code.
+**Remhos** (REMap High-Order Solver) is a miniapp that solves the pure advection equations that are used to perform monotonic and conservative discontinuous field interpolation (remap) as part of the Eulerian phase in Arbitrary Lagrangian Eulerian (ALE) simulations.
+It is available at https://github.com/CEED/Remhos .
+
+.. note:: For any questions about ATS-6 ModSim benchmarks, please contact ATS6-ModSim-benchmarks <ats6-modsim-benchmarks@llnl.gov>.
 
 Characteristics
 ===============
@@ -21,21 +18,13 @@ Problems
 
 The sample runs of interest are listed below. Those represent a bounded high-order remap of a simple scalar finite element field between two computational meshes.
 
-2D cpu:
+    #. **3D with 1st Order** This problem uses a finite element order of 1. It corresponds to the Laghos 3D Quadratic problem (Q2Q1).
+    #. **3D with 2nd Order** This problem uses a finite element order of 2. It corresponds to the Laghos 3D Cubic problem (Q3Q2).
 
-``lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cpu``
+The problem sizes and partitioning scheme for both problems can be set by the user from the command line. 
+The finite element order is set using the `-o` command-line option. 
+See :ref:`RunningRemhos` for how to run each of the different problems.
 
-2D gpu:
-
-``lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cuda``
-
-3D cpu:
-
-``lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cpu``
-
-3D gpu:
-
-``lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cuda``
 
 Figure of Merit
 ---------------
@@ -53,66 +42,100 @@ Source code modifications
 =========================
 
 Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
+
 For Remhos, we define the following restrictions on source code modifications:
 
-* Remhos uses MFEM and Hypre as libraries, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre . While source code changes to MFEM and Hypre can be proposed, MFEM and Hypre in Remhos may not be replaced with any other libraries.
-
+* Remhos must use MFEM and Hypre as the solver library, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre respectively. Hypre must be built with ``HYPRE_ENABLE_MIXEDINT=ON``. The final validated results must match or exceed the results shown in :ref:`ValidateRemhos`.
+* Remhos and MFEM must be built using RAJA, available at https://github.com/llnl/raja . Depending on system configuration RAJA can be built with "CUDA" or "HIP" device backends.
+* The listed command line options for Remhos shown in :ref:`RunningRemhos` must be used without modifications. Adding the appropriate options to enable GPU execution or GPU-aware MPI is ok. Users may configure MPI to launch Remhos as desired. Example: on El Capitan in order to use GPU-aware MPI the `MPICH_GPU_SUPPORT_ENABLED` environment variable must be set.
+* Hypre/MFEM/Remhos must be built with Umpire (https://github.com/LLNL/Umpire). The host memory allocator may be changed to any of the ones available in mfem. The device memory allocators must use Umpire pool(s), though the allocation strategy may be changed; for example: separate Umpire pools for Hypre and MFEM, using managed memory pools, etc.
 * Solver parameters should remain unchanged (smoothers, coarsening, etc.). Remhos uses the default MFEM and Hypre parameters appropriate for each platform.
 
 
 Building
 ========
 
-Remhos has the following external dependencies:
+Prerequisites:
 
-- **hypre**, used for parallel linear algebra, we recommend version 2.24.0
+* CMake 3.24.0+
+* C compiler
+* C++20 compiler
+* MPI
 
-  https://github.com/hypre-space/hypre
+These instructions install all dependencies to a user-defined ``$INSTALLDIR`` using a user-defined ``$CC`` C compiler, ``$CXX`` C++-20 compiler, ``$NVCC`` CUDA compiler (for CUDA acceleration), and ``$HIPCC`` HIP compiler (for HIP acceleration). Both ``nvcc`` and ``clang`` are supported as the CUDA compiler.
 
-- **MFEM**, used for (high-order) finite element discretization, its GitHub master branch
+The minimum required version of each library are:
 
-  https://github.com/mfem/mfem
+* Umpire: v2026.07.2
+* RAJA: v2026.07.1
+* Hypre: v3.2.0
+* MFEM: v4.10
+* Remhos: v2.0
 
-To build the miniapp, first download **hypre** from the links above
-and put everything on the same level as the `Remhos` directory::
+To review the available Spack variants for Remhos, use
 
-    ~> mkdir remhos
-    ~> ls
-    remhos/  hypre.tar.gz
- 
-Build **hypre** (note that the folder must be named ``hypre``)::
+.. code-block:: bash
 
-    ~> tar -zxvf hypre.tar.gz
-    ~> cd hypre/src/
-    ~/hypre/src> ./configure --disable-fortran
-    ~/hypre/src> make -j
-    ~/hypre/src> cd ../..
+    spack info remhos
 
-For large runs (problem size above 2 billion unknowns), add the
-``--enable-bigint`` option to the above ``configure`` line.
+When Remhos is built using Spack, all the required libraries
+are built automatically. When building without Spack, follow the linked build
+instructions for Remhos's required libraries: :ref:`Umpire <library-umpire>`,
+:ref:`RAJA <library-raja>`, :ref:`Hypre <library-hypre>`, and
+:ref:`MFEM <library-mfem>`. Additionally, :ref:`Adiak <library-adiak>` and
+:ref:`Caliper <library-caliper>` are required when Caliper
+instrumentation is enabled.
 
-Clone and build the parallel version of MFEM::
+Example of a GPU build:
 
-    ~> git clone https://github.com/mfem/mfem.git ./mfem
-    ~> cd mfem/
-    ~/mfem> make parallel -j MFEM_USE_METIS=NO
-    ~/mfem> cd ..
+With Spack:
 
-The above uses the `master` branch of MFEM. See the [MFEM building page](http://mfem.org/building/) for additional details.
+.. code-block:: bash
 
-Build Remhos::
+    spack install remhos@2.0+rocm
 
-    ~> git clone https://github.com/CEED/Remhos.git ./remhos
-    ~> cd remhos/
-    ~/remhos> make
+or
 
-See ``make help`` for additional options.
+.. code-block:: bash
+
+    spack install remhos@2.0+cuda
+
+To enable Caliper, use the variant ``+caliper``
+
+Without Spack:
+
+.. code-block:: bash
+
+    git clone --branch v2.0 --recurse-submodules https://github.com/CEED/Remhos.git
+    cd Remhos
+    make -j \
+      MFEM_DIR="${MFEM_DIR}" \
+      CONFIG_MK="${MFEM_DIR}/share/mfem/config.mk" \
+      TEST_MK="${MFEM_DIR}/share/mfem/test.mk" \
+      CALIPER_DIR="${CALIPER_DIR}" ADIAK_DIR="${ADIAK_DIR}"
+
+.. _RunningRemhos:
 
 Running
 =======
 
-The main performance-related options are the device ``(-d)``, number of tasks ``(-n)``, the elements per task ``(-epm)``, and the finite element order ``(-o)``. Appropriate mesh and partitioning are generated automatically. The product of ``(-n)`` and ``(-epm)`` determines the mesh size. The order ``(-o)`` can also be increased, resulting in more work per mesh element. For example, for weak scaling, vary ``(-n)`` and fix ``(-epm)``; for strong scaling, make sure the product of ``(-n)*(-epm)`` is constant.
+The main performance-related options are the device ``(-d)``, number of tasks ``(-n)``, the elements per task ``(-epm)``, and the finite element order ``(-o)``. Appropriate mesh and partitioning are generated automatically. The product of ``(-n)`` and ``(-epm)`` determines the mesh size. The order ``(-o)`` can also be increased, resulting in more work per mesh element. For example, for weak scaling, vary ``(-n)`` and fix ``(-epm)``; for strong scaling, make sure the product of ``(-n)*(-epm)`` is constant. The ``(-epm)`` value must be equal to that used for the corresponding Laghos problem (see :ref:`RunningLaghos`)
 
+Example run commands using `-epm` values corresponind to Laghos are given below..
+  
+.. code-block:: console
+                
+                # 3D Q1Q0
+                laghos -dim 3 -p 1 -ok 1 -ot 0 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 524288 -d raja-gpu
+                # 3D Q2Q1
+                laghos -dim 3 -p 1 -ok 2 -ot 1 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 65536 -d raja-gpu
+                # 3D Q3Q2
+                laghos -dim 3 -p 1 -ok 3 -ot 2 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 19418 -d raja-gpu
+
+Available Remhos options for configuring the GPU compute and MPI:
+
+  * ``-gam`` for GPU-aware MPI
+  * ``-dev-pool-size`` for specifying an initial Umpire device memory pool size.
 
 Validation
 ==========
@@ -121,6 +144,10 @@ Code correctness is validated by running the two tests above and comparing the f
 
 .. code-block:: console
                 
+                mpirun -n $nranks laghos -dim 3 -p 1 -ok 1 -ot 0 -oq -1 -pa -no-nc -tf 0.6 -err -epm $epm
+                mpirun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cpu
+
+
                 lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
                 Final mass u:  0.0930949258
                 lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
