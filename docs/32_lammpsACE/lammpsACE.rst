@@ -52,7 +52,7 @@ changes are made to LAMMPS).
 
 
 This problem runs an ACE (atomic cluster expansion) machine-learned
-potential for a copper crystal using a face-entered cubic (fcc)
+potential for a copper crystal using a face-centered cubic (fcc)
 lattice at 300 K. Please refer to [pace-site]_ and [pace-article]_ for
 more information.
 
@@ -704,6 +704,9 @@ El Capitan - Many Nodes
 
 The weak-scaling data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
+These data use ``Lprime = 64`` as the single-node base problem size, set
+``nscale`` equal to the number of nodes in each run, and leave
+``pacechunksize`` at the benchmark input deck default.
 
 .. csv-table:: LAMMPS ACE weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
@@ -764,7 +767,7 @@ References
 .. [lammps-site] LAMMPS Developers, 'LAMMPS Molecular Dynamics Simulator', 2026.
                  [Online]. Available: https://lammps.org. [Accessed: 15- Feb- 2026]
 .. [lammps-build] LAMMPS Developers, 'LAMMPS Documentation', 2026.
-                 [Online]. Available: https://dics.lammps.org/Manual.html.
+                 [Online]. Available: https://docs.lammps.org/Manual.html.
                  [Accessed: 15- Feb- 2026]
 .. [pace-site] LAMMPS Developers, 'pair_style pace command - LAMMPS Documentation', 2026.
                [Online]. Available: https://docs.lammps.org/pair_pace.html#description

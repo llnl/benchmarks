@@ -75,16 +75,6 @@ imbalance can grow as processor domains get smaller, making it
 difficult to separate algorithmic performance from geometry-induced
 imbalance.
 
-This problem models 2D hypersonic flow of nitrogen over a circle with
-periodic boundary conditions in the z dimension, which physically
-translates to 3D flow over a cylinder of infinite length. Particles
-are continuously emitted from the 4 faces of the simulation box during
-the simulation, bounce off the circle, and then exit. The hierarchical
-cartesian grid is statically adapted to 6 levels around the
-circle. The memory array used to hold particles is reordered by grid
-cell every 100 timesteps to improve data locality and cache access
-patterns.
-
 This problem is a modified version of an existing benchmark problem
 within the SPARTA repository. Adding it formally is being actively
 discussed. The components of this problem are listed below (paths
@@ -423,10 +413,9 @@ both are provided below.
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 2.0 and ``ppc`` equal to 47) on El Capitan is provided
-below that shows approximately 82.2 GB of memory allocated on each
-GPU.
+it will output additional memory information. An example of this on
+El Capitan is provided below that shows approximately 82.2 GB of memory
+allocated on each GPU.
 
 .. code-block::
 
@@ -478,9 +467,9 @@ both are provided below.
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 2.0 and ``ppc`` equal to 47) on Hops is provided below
-that shows approximately 82.2 GB of memory allocated on each GPU.
+it will output additional memory information. An example of this on Hops
+is provided below that shows approximately 82.2 GB of memory allocated on
+each GPU.
 
 .. code-block::
 
@@ -679,6 +668,9 @@ El Capitan - Many Nodes
 
 The weak-scaling data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
+These data use ``nloc = 305`` as the fixed local problem size, set
+``nscale`` equal to the number of nodes in each run, and leave ``ppc`` at the
+benchmark input deck default.
 
 .. csv-table:: SPARTA weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
