@@ -158,11 +158,13 @@ parameters are highlighted below for reference.
 System Information
 ==================
 
-The platforms utilized for ATS-6 benchmarking activities will be listed and
-described here.
+The platforms utilized for benchmarking activities are listed and described
+below.
 
-- Advanced Technology System 4 (ATS-4), also known as El Capitan (placeholder)
-- CTS-2 GPU system Hops (placeholder)
+* Advanced Technology System 4 (ATS-4), also known as El Capitan (see
+  :ref:`ElCapitanSystemDescription`)
+* Commodity Technology System 2 (CTS-2) GPU system Hops (see
+  :ref:`HopsSystemDescription`)
 
 
 Building
