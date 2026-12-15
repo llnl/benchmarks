@@ -715,10 +715,19 @@ Performance Projection
 ======================
 
 Use the system-specific memory guidance and baseline weak-scaling results above
-to select SPARTA problem sizes that use the available node memory while
-completing the benchmark run successfully. The El Capitan results can be used to
-project ATS-4 scalable-unit performance; the Hops single-node memory/performance
-sweep can be used to select CTS-2 GPU problem sizes.
+to select SPARTA problem sizes that use the available memory while completing the
+benchmark run successfully. For the final at-scale runs, SPARTA should use more
+than 50% of the available memory on the primary compute resource. On GPU systems,
+this target applies to GPU memory; on CPU-only systems, this target applies to
+the relevant CPU memory available to the computation.
+
+First, scale the problem size on a single node to match the desired memory
+characteristics via ``nloc``. Then, weak-scale from a single node to an arbitrary
+number of nodes by changing ``nscale``. Both of these parameters are defined via
+``index`` in the input deck, so they can be altered on the command line
+invocation of SPARTA. The El Capitan results can be used to project ATS-4
+scalable-unit performance; the Hops single-node memory/performance sweep can be
+used to select CTS-2 GPU problem sizes.
 
 
 References
