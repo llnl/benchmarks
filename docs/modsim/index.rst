@@ -139,17 +139,18 @@ Source code modification categories:
 1. Baseline: “out-of-the-box” performance
 
   * Code modifications not permitted
-  * Compiler options can be modified, library substitutions permitted unless prohibited for a specific benchmark (see details on benchmark pages), problem decomposition may be changed
+  * MPI may not be replaced by any other communication library (e.g., SHMEM)
+  * Compiler options can be modified, library substitutions permitted unless prohibited for a specific benchmark (see details on benchmark pages), problem decomposition may be changed as specified by specific benchmark
   * If provided code cannot run on the proposed architecture as-is, limited source code modifications are permitted to port and tune for the target architecture using directives or commonly used interfaces.
 
 2. Optimized: "speed of light"
 
-  * Aggressive code changes that enhance performance are permitted.  Optimizations that will be applicable to mission applications are of more value.
+  * MPI may not be replaced by any other communication library (e.g., SHMEM)
+  * Aggressive source code changes that enhance performance are permitted.  Optimizations that can be analyzed and will be applicable to mission applications are of more value.
+  * Replacing source code with (optimized) assembly or an intermediate representations is not permitted.
   * Algorithms fundamental to the program may not be replaced.  Wholesale algorithm changes or manual rewriting of loops that become strongly architecture specific are of less value.
-  * Optimizations may not be specific to one compiler or architecture in a way that would not reasonably apply to another compiler or architecture.  For example, the following are not permitted:
-
-    * hard-coding a hardware characteristic of the target system, such as assuming a GPU has 100 streaming multiprocessors (SMs) or compute units (CUs); and
-    * setting a fixed loop unrolling count to compensate for a particular compiler unrolling too much or too little.
+  * Optimizations may not be specific to one architecture in a way that would not reasonably apply to another architecture.  For example, hard-coding a hardware characteristic of the target system, such as assuming a GPU has 100 streaming multiprocessors (SMs) or compute units (CUs), is not permitted.
+  * Optimizations may not be specific to one compiler.  For example, needing to set a fixed loop unrolling count to compensate for a particular compiler unrolling too much or too little should be treated as a compiler bug, not a source code change.
   * The modified code must still pass validation tests.
-  * Optimizations will be reviewed by subject matter experts for applicability to the larger application portfolio and other goals such as performance portability and programmer productivity.
+  * Optimizations should be well described so they can be reviewed by subject matter experts for applicability to the larger application portfolio and other goals such as performance portability and programmer productivity.
 
