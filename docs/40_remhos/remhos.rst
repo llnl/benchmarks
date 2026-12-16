@@ -43,11 +43,11 @@ Source code modifications
 
 Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
 
-For Remhos, we define the following restrictions on source code modifications:
+For Remhos, we define the following additional restrictions on source code modifications:
 
-* Remhos must use MFEM and Hypre as the solver library, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre respectively. Hypre must be built with ``HYPRE_ENABLE_MIXEDINT=ON``.
-* Remhos and MFEM must be built using RAJA, available at https://github.com/llnl/raja . Depending on system configuration RAJA can be built with "CUDA" or "HIP" device backends.
-* The listed command line options for Remhos shown in :ref:`RunningRemhos` must be used without modifications. Adding the appropriate options to enable GPU execution or GPU-aware MPI is ok. Users may configure MPI to launch Remhos as desired. Example: on El Capitan in order to use GPU-aware MPI the `MPICH_GPU_SUPPORT_ENABLED` environment variable must be set.
+* Remhos must use MFEM and Hypre libraries, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre. Hypre must be built with ``HYPRE_ENABLE_MIXEDINT=ON``.
+* Remhos and MFEM must be built using RAJA, available at https://github.com/llnl/raja . Depending on system configuration, RAJA can be built with "CUDA" or "HIP" device backends.
+* The listed command line parameter values for Remhos shown in :ref:`RunningRemhos` must be used without modifications. Adding the appropriate options to enable GPU execution or GPU-aware MPI is ok. Users may configure MPI to launch Remhos as desired. Example: on El Capitan in order to use GPU-aware MPI the `MPICH_GPU_SUPPORT_ENABLED` environment variable must be set.
 * Hypre/MFEM/Remhos must be built with Umpire (https://github.com/LLNL/Umpire). The host memory allocator may be changed to any of the ones available in mfem. The device memory allocators must use Umpire pool(s), though the allocation strategy may be changed; for example: separate Umpire pools for Hypre and MFEM, using managed memory pools, etc.
 * Solver parameters should remain unchanged (smoothers, coarsening, etc.). Remhos uses the default MFEM and Hypre parameters appropriate for each platform.
 
