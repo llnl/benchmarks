@@ -305,6 +305,9 @@ or
     make -C build -j
     make -C build install
 
+For large runs (problem size above 2 billion unknowns), add the
+``-DHYPRE_ENABLE_BIGINT=ON`` option to the above ``cmake`` line.
+
 .. _library-mfem:
 
 MFEM

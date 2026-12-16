@@ -13,6 +13,8 @@ It is available at https://github.com/CEED/Laghos .
 Characteristics
 ===============
 
+.. _LaghosProblems:
+
 Problems
 --------
 
