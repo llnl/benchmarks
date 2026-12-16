@@ -150,7 +150,7 @@ The number of rank local quadrature points can be computed by multiplying the ep
    | Q3Q2   |  216           |
    +--------+----------------+
 
-Example run commands using `-epm` values to achieve 16 million quadrature points per rank are given below.
+Example run commands using `-epm` values to achieve 4 million quadrature points per rank are given below.
   
 .. code-block:: console
                 
