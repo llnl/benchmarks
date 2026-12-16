@@ -23,7 +23,7 @@ set key off
 
 set logscale x 8
 set xrange [1:4097]
-set xtics ('1' 1, '8' 8, '64' 64, '512' 512, '4096' 4096)
+set xtics ('1' 1, '8' 8, '64' 64, '384' 384, '512' 512, '4096' 4096)
 set mxtics 1
 set format x '%g'
 

@@ -8,6 +8,7 @@ This is the documentation for the benchmark [SPARTA]_. The content
 herein was created by the following authors (in alphabetical order).
 
 - `Anthony M. Agelastos <mailto:amagela@sandia.gov>`_
+- `James Elliott <mailto:jjellio@sandia.gov>`_
 - `Michael A. Gallis <mailto:magalli@sandia.gov>`_
 - `Stan Moore <mailto:stamoor@sandia.gov>`_
 
@@ -73,16 +74,6 @@ problems are often harder to use as clean benchmarks because load
 imbalance can grow as processor domains get smaller, making it
 difficult to separate algorithmic performance from geometry-induced
 imbalance.
-
-This problem models 2D hypersonic flow of nitrogen over a circle with
-periodic boundary conditions in the z dimension, which physically
-translates to 3D flow over a cylinder of infinite length. Particles
-are continuously emitted from the 4 faces of the simulation box during
-the simulation, bounce off the circle, and then exit. The hierarchical
-cartesian grid is statically adapted to 6 levels around the
-circle. The memory array used to hold particles is reordered by grid
-cell every 100 timesteps to improve data locality and cache access
-patterns.
 
 This problem is a modified version of an existing benchmark problem
 within the SPARTA repository. Adding it formally is being actively
@@ -169,7 +160,7 @@ provided below.
    the problem on a single node.
 
 ``nscale``
-   This parameters facilitates weak scaling the problem, i.e., it
+   This parameter facilitates weak scaling the problem, i.e., it
    increases the problem size based on the number of nodes. Set it to
    the number of nodes for weak scaling.
 
@@ -381,7 +372,10 @@ systems:
 El Capitan
 ----------
 
-An example for performing simulations on El Capitan is provided below.
+SPARTA runs on El Capitan use the Flux batch wrapper
+:download:`templatedir/sparta_batch_elcapitan.sh
+<templatedir/sparta_batch_elcapitan.sh>`. An example for performing simulations
+on El Capitan is provided below.
 
 .. code-block:: bash
 
@@ -392,10 +386,58 @@ An example for performing simulations on El Capitan is provided below.
    cd useful
 
    # submit job and set parameters on command line if desired
-   #   this example sets nloc (aka sparta_nloc) to 355
+   #   this example sets nloc (aka sparta_nloc) to 305
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   sparta_nloc=355 is_kokkos_tools=1 flux batch --nodes=1 sparta_batch_elcapitan.sh
+   sparta_nloc=305 is_kokkos_tools=1 flux batch --nodes=1 sparta_batch_elcapitan.sh
+
+
+.. _KokkosToolsMemoryProfiling:
+
+Kokkos Tools Memory Profiling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SPARTA, LAMMPS ACE, and Mini-EM use the Kokkos Tools Space Time Stack to
+collect GPU memory high-water marks for memory/performance sweeps. Kokkos Tools
+must be built in the environment used by the target application so that the tool
+is ABI-compatible with the application, MPI, and GPU backend.
+
+The Space Time Stack is built as a shared object named
+``kp_space_time_stack.so``. At runtime, Kokkos loads it through the
+``KOKKOS_TOOLS_LIBS`` environment variable. The benchmark run scripts provide an
+``is_kokkos_tools`` switch where applicable; when set to ``1``, the script
+sources the corresponding ``kokkos_tools_env_*.sh`` helper, which sets
+``KOKKOS_TOOLS_LIBS`` to the application-local Space Time Stack build.
+
+After cloning Kokkos Tools and before building the Space Time Stack, manually
+enable MPI support in ``kokkos-tools/profiling/space-time-stack/Makefile`` by
+setting the MPI flag as follows.
+
+.. code-block:: make
+
+   CXXFLAGS += -DUSE_MPI=1
+
+This allows the memory report to reduce across MPI ranks and print the rank with
+the maximum allocation. The value reported as ``MAX MEMORY ALLOCATED`` is the
+maximum allocation observed for one MPI rank/GPU in that Kokkos memory space; it
+is not the sum across all ranks and is not whole-node memory.
+
+Example output for HIP and CUDA runs is shown below. Use the ``KOKKOS HIP
+SPACE`` value for El Capitan and the ``KOKKOS CUDA SPACE`` value for Hops.
+
+.. code-block:: text
+
+   KOKKOS HIP SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
+
+.. code-block:: text
+
+   KOKKOS CUDA SPACE:
+   ===================
+   MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _SPARTAProfileKokkosToolsElCapitan:
@@ -403,8 +445,10 @@ An example for performing simulations on El Capitan is provided below.
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. SPARTA provides helper scripts to clone and
+build Kokkos Tools with the SPARTA environment. The steps for El Capitan are
+provided below.
 
 .. code-block:: bash
 
@@ -414,21 +458,22 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_elcapitan.sh
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 2.0 and ``ppc`` equal to 47) on El Capitan is provided
-below that shows approximately 82.2 GB of memory allocated on each
-GPU.
+it will output additional memory information. An example of the Kokkos Tools
+memory report format on El Capitan is provided below.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS HIP SPACE:
    ===================
    MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _SPARTARunCTS2GPU:
@@ -447,10 +492,10 @@ An example for performing simulations on Hops is provided below.
    cd useful
 
    # submit job and set parameters on command line if desired
-   #   this example sets nloc (aka sparta_nloc) to 355
+   #   this example sets nloc (aka sparta_nloc) to 305
    #   this example turns on Kokkos Tools profiling (aka kokkos_tools)
    #   this example runs on 1 node (aka --nodes=1)
-   sparta_nloc=355 is_kokkos_tools=1 sbatch --nodes=1 sparta_batch_hops.sh
+   sparta_nloc=305 is_kokkos_tools=1 sbatch --nodes=1 sparta_batch_hops.sh
 
 
 .. _SPARTAProfileKokkosToolsHops:
@@ -458,8 +503,10 @@ An example for performing simulations on Hops is provided below.
 Profiling with Kokkos Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scripts are provided to clone and build Kokkos Tools. The steps to do
-both are provided below.
+The general memory-profiling workflow is described in
+:ref:`KokkosToolsMemoryProfiling`. SPARTA provides helper scripts to clone and
+build Kokkos Tools with the SPARTA environment. The steps for Hops are provided
+below.
 
 .. code-block:: bash
 
@@ -469,21 +516,22 @@ both are provided below.
    # clone Kokkos Tools
    ./kokkos_tools_clone.sh
 
+   # manually enable MPI support in kokkos-tools/profiling/space-time-stack/Makefile
+
    # build Kokkos Tools' Space Time
    ./kokkos_tools_build_hops.sh
 
 Once built, the command line variable ``is_kokkos_tools`` can be set
 to ``1`` for the batch script to turn it on. After a successful run,
-it will output additional memory information. An example of this (for
-``L`` equal to 2.0 and ``ppc`` equal to 47) on El Capitan is provided
-below that shows approximately 82.2 GB of memory allocated on each
-GPU.
+it will output additional memory information. An example of the Kokkos Tools
+memory report format on Hops is provided below.
 
-.. code-block::
+.. code-block:: text
 
    KOKKOS CUDA SPACE:
    ===================
    MAX MEMORY ALLOCATED: 82222221.9 kB
+   MPI RANK WITH MAX MEMORY: 0
 
 
 .. _SPARTACorrectness:
@@ -618,10 +666,26 @@ El Capitan - Single Node Memory and Problem Size
 Hops - Single Node Memory and Problem Size
 ------------------------------------------
 
+The table and figure below show single-node Hops CUDA memory usage as the SPARTA
+problem size is varied. The data are provided in
+:download:`hops-memory-performance.csv <hops-memory-performance.csv>`.
+
 .. note::
 
-   This section will be updated with single-node Hops data showing how SPARTA
-   memory usage and performance vary with problem size.
+   The memory values in this section are for a single MPI rank/GPU, not for the
+   whole compute node.
+
+.. csv-table:: SPARTA single-node memory and performance on Hops
+   :file: hops-memory-performance.csv
+   :header-rows: 1
+   :align: center
+
+.. figure:: hops-memory-performance.png
+   :alt: SPARTA single-rank/GPU CUDA memory usage on Hops as nloc varies.
+   :align: center
+   :width: 90%
+
+   SPARTA single-rank/GPU CUDA memory usage on Hops as ``nloc`` varies.
 
 
 .. _SPARTAResults:
@@ -660,6 +724,9 @@ El Capitan - Many Nodes
 
 The weak-scaling data are provided in
 :download:`elcapitan-weakscaling.csv <elcapitan-weakscaling.csv>`.
+These data use ``nloc = 305`` as the fixed local problem size, set
+``nscale`` equal to the number of nodes in each run, and leave ``ppc`` at the
+benchmark input deck default.
 
 .. csv-table:: SPARTA weak-scaling results on El Capitan
    :file: elcapitan-weakscaling.csv
@@ -679,38 +746,37 @@ Supplemental Results on Hops
 ============================
 
 SPARTA performance data on Hops (CTS-2 with Nvidia H100 GPUs) is provided as
-follows.
+follows. Single-node Hops memory and problem-size guidance is provided in
+:ref:`SPARTAMemoryUsageHops`.
 
 .. _ResultsSpartaCTS2GPU:
 
 Hops - Single Node
 ------------------
 
-.. note::
-
-   Single-node Hops results showing memory and problem-size variations are
-   forthcoming. See :ref:`SPARTAMemoryUsageHops`.
-
-
-.. _ResultsSpartaScaleCTS2GPU:
-
-Hops - Many Nodes
------------------
-
-.. note::
-
-   Hops weak-scaling trend data are forthcoming.
-
+The single-node Hops performance results are reported together with the memory
+sweep in :ref:`SPARTAMemoryUsageHops`. That table varies ``nloc`` and reports
+both the SPARTA FOM and the corresponding CUDA memory usage per MPI rank/GPU.
 
 
 Performance Projection
 ======================
 
 Use the system-specific memory guidance and baseline weak-scaling results above
-to select SPARTA problem sizes that use the available node memory while
-completing the benchmark run successfully. The El Capitan results can be used to
-project ATS-4 scalable-unit performance; analogous Hops data can be used for
-CTS-2+GPU projections once available.
+to select SPARTA problem sizes that use the available memory while completing the
+benchmark run successfully. For the final at-scale runs, SPARTA should use
+greater than or equal to 50% of the available memory on the primary compute
+resource. On GPU systems,
+this target applies to GPU memory; on CPU-only systems, this target applies to
+the relevant CPU memory available to the computation.
+
+First, scale the problem size on a single node to match the desired memory
+characteristics via ``nloc``. Then, weak-scale from a single node to an arbitrary
+number of nodes by changing ``nscale``. Both of these parameters are defined via
+``index`` in the input deck, so they can be altered on the command line
+invocation of SPARTA. The El Capitan results can be used to project ATS-4
+scalable-unit performance; the Hops single-node memory/performance sweep can be
+used to select CTS-2 GPU problem sizes.
 
 
 References

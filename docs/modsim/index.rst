@@ -119,7 +119,7 @@ or other properties that are important to the Laboratories.
    - MPI+RAJA/CUDA/HIP
    - Multi-node
    - RAJA, MFEM, Hypre
- * - MiniEM
+ * - Mini-EM
    - Electro-Magnetics solver
    - C++
    - MPI+Kokkos
