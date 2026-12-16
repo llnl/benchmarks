@@ -18,8 +18,8 @@ Problems
 
 The sample runs of interest are listed below. Those represent a bounded high-order remap of a simple scalar finite element field between two computational meshes.
 
-    #. **3D with 1st Order** This problem uses a finite element order of 1. It corresponds to the Laghos 3D Quadratic problem (Q2Q1).
-    #. **3D with 2nd Order** This problem uses a finite element order of 2. It corresponds to the Laghos 3D Cubic problem (Q3Q2).
+    #. **3D Quadratic** This 3D problem uses a finite element order of 1. It corresponds to the Laghos 3D Quadratic problem (:ref:`Q2Q1 <LaghosProblems>`).
+    #. **3D Cubic** This 3D problem uses a finite element order of 2. It corresponds to the Laghos 3D Cubic problem (:ref:`Q3Q2 <LaghosProblems>`).
 
 The problem sizes and partitioning scheme for both problems can be set by the user from the command line. 
 The finite element order is set using the `-o` command-line option. 
@@ -45,7 +45,7 @@ Please see :ref:`GlobalRunRules` for general guidance on allowed modifications.
 
 For Remhos, we define the following restrictions on source code modifications:
 
-* Remhos must use MFEM and Hypre as the solver library, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre respectively. Hypre must be built with ``HYPRE_ENABLE_MIXEDINT=ON``. The final validated results must match or exceed the results shown in :ref:`ValidateRemhos`.
+* Remhos must use MFEM and Hypre as the solver library, available at https://github.com/mfem/mfem and https://github.com/hypre-space/hypre respectively. Hypre must be built with ``HYPRE_ENABLE_MIXEDINT=ON``.
 * Remhos and MFEM must be built using RAJA, available at https://github.com/llnl/raja . Depending on system configuration RAJA can be built with "CUDA" or "HIP" device backends.
 * The listed command line options for Remhos shown in :ref:`RunningRemhos` must be used without modifications. Adding the appropriate options to enable GPU execution or GPU-aware MPI is ok. Users may configure MPI to launch Remhos as desired. Example: on El Capitan in order to use GPU-aware MPI the `MPICH_GPU_SUPPORT_ENABLED` environment variable must be set.
 * Hypre/MFEM/Remhos must be built with Umpire (https://github.com/LLNL/Umpire). The host memory allocator may be changed to any of the ones available in mfem. The device memory allocators must use Umpire pool(s), though the allocation strategy may be changed; for example: separate Umpire pools for Hypre and MFEM, using managed memory pools, etc.
@@ -119,18 +119,16 @@ Without Spack:
 Running
 =======
 
-The main performance-related options are the device ``(-d)``, number of tasks ``(-n)``, the elements per task ``(-epm)``, and the finite element order ``(-o)``. Appropriate mesh and partitioning are generated automatically. The product of ``(-n)`` and ``(-epm)`` determines the mesh size. The order ``(-o)`` can also be increased, resulting in more work per mesh element. For example, for weak scaling, vary ``(-n)`` and fix ``(-epm)``; for strong scaling, make sure the product of ``(-n)*(-epm)`` is constant. The ``(-epm)`` value must be equal to that used for the corresponding Laghos problem (see :ref:`RunningLaghos`)
+The main performance-related options are the device ``(-d)``, number of tasks ``(-n)``, the elements per task ``(-epm)``, and the finite element order ``(-o)``. Appropriate mesh and partitioning are generated automatically. The product of ``(-n)`` and ``(-epm)`` determines the mesh size. The order ``(-o)`` can also be increased, resulting in more work per mesh element. For example, for weak scaling, vary ``(-n)`` and fix ``(-epm)``; for strong scaling, make sure the product of ``(-n)*(-epm)`` is constant. The ``(-epm)`` value must be equal to that used for the corresponding Laghos problem (see :ref:`running Laghos <RunningLaghos>`)
 
-Example run commands using `-epm` values corresponind to Laghos are given below..
+Example run commands using the Laghos ``-epm`` values are given below..
   
 .. code-block:: console
                 
-                # 3D Q1Q0
-                laghos -dim 3 -p 1 -ok 1 -ot 0 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 524288 -d raja-gpu
-                # 3D Q2Q1
-                laghos -dim 3 -p 1 -ok 2 -ot 1 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 65536 -d raja-gpu
-                # 3D Q3Q2
-                laghos -dim 3 -p 1 -ok 3 -ot 2 -oq -1 -pa -no-nc -ms 250 -tf 100000 --mem --fom -epm 19418 -d raja-gpu
+    # 3D Quadratic
+    remhos -dim 3 -o 1 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -pa -ms 100 -epm 1835008 -d raja-gpu
+    # 3D Cubic
+    remhos -dim 3 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -pa -ms 100 -epm 524288 -d raja-gpu
 
 Available Remhos options for configuring the GPU compute and MPI:
 
@@ -144,23 +142,13 @@ Code correctness is validated by running the two tests above and comparing the f
 
 .. code-block:: console
                 
-                mpirun -n $nranks laghos -dim 3 -p 1 -ok 1 -ot 0 -oq -1 -pa -no-nc -tf 0.6 -err -epm $epm
-                mpirun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa -d cpu
-
-
                 lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
                 Final mass u:  0.0930949258
                 lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
                 Final mass u:  0.1160152403
 
-Example Scalability Results
-===========================
-
-TODO.
-
 Memory Usage
 ============
-
 For each task, the memory usage is determined by the number of elements per task ``(-n)`` and the finite-element order ``(-o)``.
 The dominant contributors are the mesh data structures and the finite-element operator storage.
 
@@ -168,17 +156,78 @@ Let ``d`` denote the spatial dimension and ``r`` the number of uniform refinemen
 The number of elements per task then scales as ``O(r^d)``. The storage required per element (mesh plus operators) depends on the polynomial order ``o``.
 Because Remhos employs partial assembly, the per-element operator storage is optimal, scaling as ``O(o^d)``. Consequently, the total memory consumption per task scales as ``O(r^d o^d) = O((r o)^d)``.
 
-Strong Scaling on El Capitan
-============================
+Remhos uses Umpire to manage GPU memory. The ``--dev_pool_size`` runtime can be used to specify the device memory pool size. Its value is an integer number of gigabytes per rank.
 
-Please see :ref:`ElCapitanSystemDescription` for El Capitan system description.
+The output log reports the per-rank high-water mark of the Umpire device-memory pool.
+The table and figure below show Umpire memory usage for both problems of interest on a single El Capitan
+node running four ranks.
 
-TODO.
+3D Quadratic
+------------
 
-Weak Scaling on El Capitan
+.. csv-table::
+   :header-rows: 1
+   :align: center
+   :file: data/remhos_d3o1_memory_usage_rocm.csv
+
+3D Cubic
+--------
+
+.. csv-table::
+   :header-rows: 1
+   :align: center
+   :file: data/remhos_d3o2_memory_usage_rocm.csv
+
+
+.. image:: plots/remhos_memory_usage_rocm.png
+   :align: center
+
+
+Baseline on El Capitan
 ==========================
 
-TODO.
+Weak scaling performance of Remhos on El Capitan (AMD Epyc + AMD MI300A) for each order is provided as follows.
+
+3D Quadratic
+------------
+
+.. csv-table::
+   :header-rows: 1
+   :align: center
+   :file: data/remhos_d3o1_weak_rocm.csv
+
+.. image:: plots/remhos_d3o1_weak_rocm.png
+   :align: center
+
+Timings were captured using Caliper and are presented below.
+
+.. image:: plots/remhos_caliper_d3o1_weak_rocm.png
+   :align: center
+
+3D Cubic
+--------
+
+.. csv-table::
+   :header-rows: 1
+   :align: center
+   :file: data/remhos_d3o2_weak_rocm.csv
+
+.. image:: plots/remhos_d3o2_weak_rocm.png
+   :align: center
+
+Timings were captured using Caliper and are presented below.
+
+.. image:: plots/remhos_caliper_d3o2_weak_rocm.png
+   :align: center
+
+Performance Projection
+======================
+
+The last row of each table in the above baselines captures the performance on a single Scalable Unit (SU) of El Capitan (384 nodes, 1536 GPUs).
+
+To project Remhos performance for a Scalable Unit (SU), scale the number of MPI ranks to match the number of GPUs in the SU. Options related to problem/solver type and configurations must not be changed.
+
+The `-epm` value used must be the same as that used for the Laghos benchmark. See :ref:`running Laghos <RunningLaghos>` for recommendations for selecting an appropriate `-epm` value.
 
 References
 ==========
