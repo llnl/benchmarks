@@ -143,10 +143,10 @@ The following quantities must agree between the CPU and GPU runs:
 
 .. code-block:: console
                 
-                lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
-                Final mass u:  0.0930949258
+                lrun -n 8 remhos -dim 3 -epm 512 -o 1 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
+                Final mass u:  0.1160139998
                 lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
-                Final mass u:  0.1160152403
+                Final mass u:  0.1160152387
 
 For full-scale runs, add ``-vn`` (``--verify-numerics``) to the command line.
 For ``-ho 3 -lo 5 -fct 2``, this checks the HO mass-solve residual, checks the HO and LO solutions for NaNs and infinities,
