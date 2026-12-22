@@ -114,6 +114,11 @@ Preparation
 Create the output directory before launching the sweep so the shell
 redirections in the run script have a valid destination:
 
+The ``-c`` option controls SMB's cache-invalidation buffer. It should be sized
+large enough to flush the relevant cache entirely for the intended system and
+run configuration, because the benchmark uses that buffer to invalidate cached
+state before each timed iteration.
+
 .. code-block:: bash
 
    mkdir -p msgrate-results
