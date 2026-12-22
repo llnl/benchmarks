@@ -65,15 +65,6 @@ followed by a barrier, a burst of sends, and a wait for completion before
 receives for the next iteration are posted. This pattern is intended to reduce
 unexpected-message behavior relative to ``all-start``.
 
-.. figure:: figures/r-avail-posted-receive-availability.png
-   :align: center
-   :alt: Posted-receive application availability plotted against message size for several systems.
-
-   Posted-receive application availability versus message size for several
-   systems, as provided in the SMB documentation assets. This figure
-   illustrates why the ``pre-post`` test remains a useful communication pattern
-   to report separately.
-
 Figure of Merit
 ===============
 
