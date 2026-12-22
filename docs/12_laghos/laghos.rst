@@ -66,6 +66,7 @@ For Laghos we define the following restrictions on source code modifications:
 * `LAGHOS_DEVICE_SYNC` in `laghos_solver.cpp` must not be changed to get an accurate FOM.
 * Code related to validating the Sedov solution must not be changed. These include `sedov_sol.hpp`, `sedov_sol.cpp`, `bisect.hpp`, `adaptive_quad.hpp`, and `err_order` in `laghos.cpp`. The Sedov solution must be computed using double precision regardless of the precision Laghos simulations are computed in.
 * Changes to MFEM must not remove support for features in MFEM. These include:
+
   - The mesh and finite element spaces must remain logically unstructured, capable of handling conforming and non-conforming meshes, and adaptive mesh refinement (AMR). Some of these features are not used by Laghos.
   - Bilinear forms and their extensions must continue to support arbitrary number of integrators of different types, possibly with each applied to overlapping subset regions of the domain via markers/attributes.
 
