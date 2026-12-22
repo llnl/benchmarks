@@ -50,6 +50,9 @@ For Remhos, we define the following additional restrictions on source code modif
 * The listed command line parameter values for Remhos shown in :ref:`RunningRemhos` must be used without modifications. Adding the appropriate options to enable GPU execution or GPU-aware MPI is ok. Users may configure MPI to launch Remhos as desired. Example: on El Capitan in order to use GPU-aware MPI the `MPICH_GPU_SUPPORT_ENABLED` environment variable must be set.
 * Hypre/MFEM/Remhos must be built with Umpire (https://github.com/LLNL/Umpire). The host memory allocator may be changed to any of the ones available in mfem. The device memory allocators must use Umpire pool(s), though the allocation strategy may be changed; for example: separate Umpire pools for Hypre and MFEM, using managed memory pools, etc.
 * Solver parameters should remain unchanged (smoothers, coarsening, etc.). Remhos uses the default MFEM and Hypre parameters appropriate for each platform.
+* Changes to MFEM must not remove support for features in MFEM. These include:
+  - The mesh and finite element spaces must remain logically unstructured, capable of handling conforming and non-conforming meshes, and adaptive mesh refinement (AMR). Some of these features are not used by Remhos.
+  - Bilinear forms and their extensions must continue to support arbitrary number of integrators of different types, possibly with each applied to overlapping subset regions of the domain via markers/attributes.
 
 
 Building
