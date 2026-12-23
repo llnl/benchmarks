@@ -48,71 +48,102 @@ For AMG2023, we define the following restrictions on source code modifications:
 Building
 ========
 
-The AMG2023 benchmark uses a simple Makefile system for building the driver.
+Prerequisites:
 
-It requires an installation of hypre v3.2.0 or higher, which can be downloaded from https://github.com/hypre-space/hypre via
+* CMake 3.24.0+
+* C compiler
+* C++20 compiler
+* MPI
 
-   ``git clone -b v3.2.0 https://github.com/hypre-space/hypre.git``
+These instructions install all dependencies to a user-defined ``$INSTALLDIR`` using a user-defined ``$CC`` C compiler, ``$CXX`` C++-20 compiler, ``$NVCC`` CUDA compiler (for CUDA acceleration), and ``$HIPCC`` HIP compiler (for HIP acceleration). Both ``nvcc`` and ``clang`` are supported as the CUDA compiler.
 
-Information on how to install hypre is available here: https://hypre.readthedocs.io/en/latest/ 
+The minimum required version of each library are:
 
-Depending on the machine and desired programming models, different configurations are needed.
-hypre configure options can be obtained by typing
+* Umpire: v2026.07.2
+* Hypre: v3.2.0
+* AMG2023: v20261006
 
-   ``./configure --help``
-
-in hypre's src directory.
-
-When using CPUs only, hypre generally can be installed by typing
-
-   ``./configure;``
-   ``make install``
-
-in the src directory.
-
-If OpenMP threading within MPI tasks is desired, it should be configured as follows:
-
-   ``./configure --with-openmp --enable-hopscotch``
-
-If hypre should be run on Nvidia GPUs:
-
-   ``./configure --with-cuda`` 
-
-or 
-
-   ``./configure --with-cuda --with-device-memory-pool``
-
-to use the memory pool option included with hypre.
-
-If hypre is to be run on AMD GPUs:
+To review the available Spack variants for AMG2023, use
 
 .. code-block:: bash
 
-   ./configure --with-hip --with-gpu-arch=gfx90a 
-   --with-MPI-lib-dirs="${MPICH_DIR}/lib" --with-MPI-libs="mpi" 
-   --with-MPI-include="${MPICH_DIR}/include" 
-..
+    spack info amg2023
+
+When AMG2023 is built using Spack, all the required libraries
+are built automatically. When building without Spack, follow the linked build
+instructions for AMG2023's required libraries: :ref:`Umpire <library-umpire>`, and
+:ref:`Hypre <library-hypre>`. Additionally, :ref:`Adiak <library-adiak>` and
+:ref:`Caliper <library-caliper>` are required when Caliper
+instrumentation is enabled.
+
+Example of a GPU build:
+
+With Spack:
+
+.. code-block:: bash
+
+    spack install amg2023@20261006+rocm
+
+or
+
+.. code-block:: bash
+
+    spack install amg2023@20261006+cuda
+
+To enable Caliper, use the variant ``+caliper``
+
+Without Spack:
+
+.. code-block:: bash
+
+    git clone --branch 20261006 --recurse-submodules https://github.com/llnl/AMG2023.git
+    cd AMG2023
+    cmake -S . -B build \
+    -DCMAKE_C_COMPILER="${CC}" \
+    -DCMAKE_CXX_COMPILER="${CXX}" \
+    -DCMAKE_HIP_COMPILER="${ROCM_PATH}/llvm/bin/clang++" \
+    -DCMAKE_HIP_ARCHITECTURES="${ROCM_ARCH}" \
+    -DMPI_C_COMPILER="${MPICC}" \
+    -DAMG_WITH_OMP=OFF \
+    -DAMG_WITH_UMPIRE=ON \
+    -DAMG_WITH_HIP=ON \
+    -DAMG_WITH_MPI=ON \
+    -DAMG_WITH_CALIPER=ON \
+    -DHYPRE_PREFIX="${HYPRE_DIR}" \
+    -Dumpire_DIR="${UMPIRE_DIR}/lib64/cmake/umpire" \
+    -Dadiak_DIR="${ADIAK_DIR}/lib/cmake/adiak" \
+    -Dcaliper_DIR="${CALIPER_DIR}/share/cmake/caliper"
+
+    cmake --build build -j
+
+or
+
+.. code-block:: bash
+
+    git clone --branch 20261006 --recurse-submodules https://github.com/llnl/AMG2023.git
+    cd AMG2023
+    cmake -S . -B build \
+    -DCMAKE_C_COMPILER="${CC}" \
+    -DCMAKE_CXX_COMPILER="${CXX}" \
+    -DMPI_C_COMPILER="${MPICC}" \
+    -DAMG_WITH_OMP=OFF \
+    -DAMG_WITH_UMPIRE=ON \
+    -DAMG_WITH_CUDA=ON \
+    -DAMG_WITH_MPI=ON \
+    -DAMG_WITH_CALIPER=ON \
+    -DHYPRE_PREFIX="${HYPRE_DIR}" \
+    -Dumpire_DIR="${UMPIRE_DIR}/lib64/cmake/umpire" \
+    -Dadiak_DIR="${ADIAK_DIR}/lib/cmake/adiak" \
+    -Dcaliper_DIR="${CALIPER_DIR}/share/cmake/caliper"
+
+    cmake --build build -j
 
 If the problem to be run is larger than 2 billion, i.e., Px*Py*Pz*nx*ny*nz is larger than 2 billion, 
 where Px*Py*Pz is the total number of MPI tasks and nx*ny*nz the local problem sizeper MPI task, hypre needs to be configured with 
 
-   ``--enable-mixed-int``
+   ``-DHYPRE_ENABLE_MIXEDINT=ON``
 
 since it requires 64-bit integers for some global variables. By default, hypre uses 32-bit integers.
-
-To build the code, first modify the 'Makefile' file appropriately, 
-
-then type
-
-  ``make``
-
-Other available targets are
-
-.. code-block:: bash
-
-  make clean       (deletes .o files)
-  make distclean   (deletes .o files, libraries, and executables)
-..
 
 Running
 =======
@@ -136,6 +167,8 @@ Usage:
   -n <nx> <ny> <nz>: problem size per MPI process (default: nx=ny=nz=10)
 
   -P <px> <py> <pz>: processor topology (default: px=py=pz=1)
+
+  -dev_pool_size: integer size in GB for device memory pool
 
   -print       : prints the system
   -printstats  : prints preconditioning and convergence stats
@@ -161,7 +194,7 @@ Memory Usage
 
 AMG2023's memory requirements vary with the problem size and solver
 configuration. For GPU-enabled runs, the benchmark uses Umpire to manage
-device memory. The ``--dev_pool_size`` runtime parameter specifies the size of
+device memory. The ``-dev_pool_size`` runtime parameter specifies the size of
 the device-memory pool allocated for each MPI rank. Its value is an integer
 number of gigabytes per rank, with a minimum size of 1 GB.
 
@@ -254,7 +287,7 @@ To project AMG2023 performance for an SU, choose the local spatial dimensions
 (``nx``, ``ny``, and ``nz``) so that :math:`nx \times ny \times nz` is the
 desired problem size per GPU. Choose the corresponding processor decomposition
 (``px``, ``py``, and ``pz``) to match the size of the SU. Select the per-GPU 
-problem size so that the benchmark uses 20% of the memory available on each node
+problem size so that the benchmark uses 20% of the **GPU** memory available on each node
 of the SU.
 
 Use the El Capitan memory measurements in :ref:`amg2023-memory-usage` to choose

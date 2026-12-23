@@ -11,4 +11,3 @@ Tier 1
    ../20_branson/branson
    ../31_sparta/sparta
    ../70_phloem/phloem
-   ../71_omb/omb
