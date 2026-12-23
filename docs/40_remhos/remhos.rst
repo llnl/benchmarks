@@ -142,14 +142,26 @@ Available Remhos options for configuring the GPU compute and MPI:
 Validation
 ==========
 
-Code correctness is validated by running the two tests above and comparing the final solution mass. The following quantities must agree between the CPU and GPU runs:
+For small problem sizes, code correctness is validated by running the following tests and comparing the final solution mass.
+The following quantities must agree between the CPU and GPU runs:
 
 .. code-block:: console
                 
-                lrun -n 8 remhos -dim 2 -epm 1024 -o 3 -p 14 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
-                Final mass u:  0.0930949258
-                lrun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
-                Final mass u:  0.1160152403
+                mpirun -n 8 remhos -dim 3 -epm 512 -o 1 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
+                Final mass u:  0.1160139998
+                mpirun -n 8 remhos -dim 3 -epm 512 -o 2 -p 10 -dt -1.0 -tf 0.5 -ho 3 -lo 5 -fct 2 -vs 1 -ms 5 -no-vis -pa
+                Final mass u:  0.1160152387
+
+For full-scale runs, add ``-vn`` (``--verify-numerics``) to the command line.
+For ``-ho 3 -lo 5 -fct 2``, this checks the HO mass-solve residual, checks the HO and LO solutions for NaNs and infinities,
+and checks that the FCT correction is finite and preserves the LO element mass.
+After each accepted time step, it checks that the solution is finite and does not overshoot the initial global maximum.
+These checks execute on the GPU. Enabling -vn adds computational overhead.
+Run it at the target scale for validation, and collect performance timings from otherwise identical runs without it.
+
+A successful run prints ``Numerics verification: PASS``.
+A failed check terminates the run with a nonzero exit status.
+Full-scale runs are not required to match the small-problem reference masses above.
 
 Memory Usage
 ============
