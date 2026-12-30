@@ -315,6 +315,147 @@ practices.
 Baseline on El Capitan
 ======================
 
+In accordance with the RFP, the following results are **worst-case**. The average cases are
+significantly better in many of the benchmarks. For example, the worst-case 8B ``Reduce`` latency
+on the device is 54.1408 microseconds, but the average is only 3.8764 microseconds. An Offeror is
+certainly allowed to report both numbers, and also allowed to report full sweeps in lieu of
+"Optimal" message sizes.
+
+.. _table-point-to-point-baseline:
+
+.. table:: ATS-6 ModSim MPI Point-to-Point Benchmarks Baseline
+   :align: center
+
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | Benchmark                       | Path                                 | Buffer Allocation      | Message Size | Baseline Result  |
+   |                                 |                                      | Strategy               |              | (us or GiB/s)    |
+   +=================================+======================================+========================+==============+==================+
+   | ``com latency``                 | Intra-node worst-case path           | Device to Device       | 8B           | 1.191 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Intra-node worst-case path           | Device to Device       | 4KiB         | 10.945 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Intra-node worst-case path           | Device to Device       | 2MiB         | 46.905 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Intra-node worst-case path           | Host to Host           | 8B           | 1.140 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Intra-node worst-case path           | Host to Host           | 4KiB         | 6.624 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Intra-node worst-case path           | Host to Host           | 2MiB         | 3157.117 us      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Device to Device       | 8B           | 2.188 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Device to Device       | 4KiB         | 3.088 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Device to Device       | 2MiB         | 91.841 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Host to Host           | 8B           | 2.370 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Host to Host           | 4KiB         | 3.361 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path, same ToR | Host to Host           | 2MiB         | 93.400 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Device to Device       | 8B           | 4.136 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Device to Device       | 4KiB         | 4.737 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Device to Device       | 2MiB         | 99.425 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Host to Host           | 8B           | 3.936 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Host to Host           | 4KiB         | 4.863 us         |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com latency``                 | Inter-node worst-case path           | Host to Host           | 2MiB         | 99.312 us        |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Device to Device       | 8B           | 0.001 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Device to Device       | 4KiB         | 0.877 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Device to Device       | 2MiB         | 81.316 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Host to Host           | 8B           | 0.008 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Host to Host           | 4KiB         | 1.626 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Intra-node worst-case path           | Host to Host           | 2MiB         | 30.567 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Device to Device       | 8B           | 0.005 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Device to Device       | 4KiB         | 2.053 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Device to Device       | 2MiB         | 40.450 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Host to Host           | 8B           | 0.008 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Host to Host           | 4KiB         | 1.579 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path, same ToR | Host to Host           | 2MiB         | 38.594 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Device to Device       | 8B           | 0.003 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Device to Device       | 4KiB         | 1.035 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Device to Device       | 2MiB         | 37.220 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Host to Host           | 8B           | 0.003 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Host to Host           | 4KiB         | 1.044 GiB/s      |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+   | ``com bidirectional bandwidth`` | Inter-node worst-case path           | Host to Host           | 2MiB         | 36.464 GiB/s     |
+   +---------------------------------+--------------------------------------+------------------------+--------------+------------------+
+
+
+.. _table-collective-baseline:
+
+.. table:: ATS-6 ModSim MPI Collective Benchmarks Baseline
+   :align: center
+
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | Benchmark              | Rank Affinity and Buffer Allocation                | Message Size | Baseline Result    |
+   |                        | Strategy                                           |              | (us)               |
+   +========================+====================================================+==============+====================+
+   | ``mpiBench Barrier``   | Device: one rank per device in ModSim system       | N/A          | 59.6341            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Barrier``   | Host: one rank per CPU core, excluding noise cores | N/A          | 52.3956            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Device: one rank per device in ModSim system       | 8B           | 59.4269            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Device: one rank per device in ModSim system       | 4KiB         | 291.1930           |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Device: one rank per device in ModSim system       | 2MiB         | 4827.9524          |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Host: one rank per CPU core, excluding noise cores | 8B           | 92.7459            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Host: one rank per CPU core, excluding noise cores | 4KiB         | 492.1609           |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Allreduce`` | Host: one rank per CPU core, excluding noise cores | 2MiB         | 23212.2396         |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Device: one rank per device in ModSim system       | 8B           | 32.9801            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Device: one rank per device in ModSim system       | 4KiB         | 56.4756            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Device: one rank per device in ModSim system       | 2MiB         | 1432.2664          |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Host: one rank per CPU core, excluding noise cores | 8B           | 31.6295            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Host: one rank per CPU core, excluding noise cores | 4KiB         | 65.0826            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Broadcast`` | Host: one rank per CPU core, excluding noise cores | 2MiB         | 5371.4808          |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Device: one rank per device in ModSim system       | 8B           | 54.1408            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Device: one rank per device in ModSim system       | 4KiB         | 78.1049            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Device: one rank per device in ModSim system       | 2MiB         | 2720.2979          |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Host: one rank per CPU core, excluding noise cores | 8B           | 92.4386            |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Host: one rank per CPU core, excluding noise cores | 4KiB         | 154.9828           |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+   | ``mpiBench Reduce``    | Host: one rank per CPU core, excluding noise cores | 2MiB         | 5607.6760          |
+   +------------------------+----------------------------------------------------+--------------+--------------------+
+
+The following is an output example from a different system under test:
+
 .. code-block::
 
 	srun -N2 -n2 com -w Latency,Bidirectional -e 2097152

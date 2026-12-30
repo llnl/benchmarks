@@ -134,5 +134,8 @@ Reduce
 Scaling on El Capitan
 =====================
 
-References
-==========
+The following worst-case timings were found for ``osu_init`` on El Capitan:
+
+384 Nodes, 1536 Ranks: 5.313s
+
+384 Nodes, 32256 Ranks: 8.801s
